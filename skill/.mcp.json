@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "karl": {"command": "karl", "args": ["mcp"]}
+  }
+}

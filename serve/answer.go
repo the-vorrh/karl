@@ -1,0 +1,228 @@
+package serve
+
+import (
+	"cmp"
+	"context"
+	"encoding/json"
+	"errors"
+	"io"
+	"net/http"
+	"strings"
+	"time"
+
+	"github.com/janearc/karl/measure"
+	"github.com/janearc/karl/recall"
+	"github.com/janearc/karl/store"
+	"github.com/janearc/karl/stream"
+	"github.com/janearc/vulture/cite"
+)
+
+const (
+	// MaxRequest and MaxAnswer are the most bytes taken and given.
+	MaxRequest = 64 << 10
+	MaxAnswer  = 1 << 20
+	// busiest is how many questions are worked on at once.
+	busiest = 8
+	// patience bounds asking the database whether it is there.
+	patience = 2 * time.Second
+)
+
+// Karl is what a question can be answered from.
+type Karl interface {
+	Find(ctx context.Context, query string, span stream.Span, limit int) (
+		recall.Answer, error)
+	Naming(ctx context.Context, asked recall.Asked, span stream.Span,
+		limit int) (recall.Naming, error)
+	Unreadable(ctx context.Context, span stream.Span) (recall.Gaps, error)
+	Get(ctx context.Context, ids []int64) ([]store.Stored, error)
+	Refs(ctx context.Context, prefix string, limit int) (
+		[]store.Stored, error)
+	Around(ctx context.Context, id int64, events int) (
+		[]store.Stored, error)
+	Cited(ctx context.Context, ref *cite.Ref) ([]store.Stored, error)
+	Span(ctx context.Context, span stream.Span, limit int) (
+		[]store.Stored, error)
+	Latest(ctx context.Context, span stream.Span, limit int) (
+		[]store.Stored, store.Tally, error)
+	Nearest(ctx context.Context, at time.Time, span stream.Span) (
+		before, after *store.Stored, err error)
+	Names(ctx context.Context) ([]store.Named, error)
+	Identify(ctx context.Context, asked string) ([]store.Identity, error)
+}
+
+// Answerer answers a request, whose fields serve knows nothing of. as says
+// how current karl is, for the answer to say when karl is behind.
+type Answerer interface {
+	Answer(ctx context.Context, karl Karl, request []byte, as Currency) (
+		string, error)
+}
+
+// Reply is what comes back over the socket: an answer, or why there is none.
+type Reply struct {
+	Answer string `json:"answer,omitempty"`
+	Reason string `json:"reason,omitempty"`
+	// As is how current karl was when it answered.
+	As Currency `json:"as"`
+}
+
+// handler serves the two things that can be asked over the socket.
+func (s *Server) handler() http.Handler {
+	busy := make(chan struct{}, busiest)
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /status", func(w http.ResponseWriter,
+		_ *http.Request) {
+		send(w, http.StatusOK, s.Status())
+	})
+	mux.HandleFunc("POST /update", s.update)
+	mux.HandleFunc("POST /ask", func(w http.ResponseWriter,
+		r *http.Request) {
+		s.ask(w, r, busy)
+	})
+	mux.HandleFunc("GET /slow", s.slow)
+	mux.HandleFunc("GET /stats", s.stats)
+	return mux
+}
+
+// send writes a JSON body.
+func send(w http.ResponseWriter, code int, body any) {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(code)
+	_ = json.NewEncoder(w).Encode(body)
+}
+
+// harnessHeader carries who asks, for the measuring.
+const harnessHeader = "Karl-Harness"
+
+// ask takes one question through its wait, its work and its writing, each
+// timed. A client that goes away ends the request's context, and so the
+// work.
+func (s *Server) ask(
+	w http.ResponseWriter, r *http.Request, busy chan struct{},
+) {
+	ctx, m := measure.Begin(r.Context(), "serve.answer")
+	var failed error
+	defer m.End(&failed)
+	measure.TagAlone(ctx, "harness",
+		harness(r.Header.Get(harnessHeader)))
+	request, code, err := read(w, r)
+	if err != nil {
+		failed = err
+		send(w, code, Reply{Reason: err.Error(), As: s.currency()})
+		return
+	}
+	free, failed := wait(ctx, busy)
+	if failed == nil {
+		defer free()
+		failed = s.answered(ctx, w, request)
+	}
+}
+
+// wait takes a place among the questions being worked on.
+func wait(ctx context.Context, busy chan struct{}) (func(), error) {
+	defer measure.Stage(ctx, "wait")()
+	select {
+	case busy <- struct{}{}:
+		return func() { <-busy }, nil
+	case <-ctx.Done():
+		return nil, ctx.Err()
+	}
+}
+
+// answered works out the reply and writes it, and says why there was no
+// answer, when there was none.
+func (s *Server) answered(
+	ctx context.Context, w http.ResponseWriter, request []byte,
+) error {
+	done := measure.Stage(ctx, "work")
+	reply, code := s.work(ctx, request)
+	done()
+	measure.Add(ctx, "bytes", int64(len(reply.Answer)))
+	defer measure.Stage(ctx, "write")()
+	send(w, code, reply)
+	if reply.Reason != "" {
+		return errors.New(reply.Reason)
+	}
+	return nil
+}
+
+// harness makes a client's name fit to divide times by: short, and of a
+// few plain letters, since each new one makes rows of its own.
+func harness(name string) string {
+	plain := func(r rune) rune {
+		if r >= 'a' && r <= 'z' || r >= '0' && r <= '9' ||
+			strings.ContainsRune("-._", r) {
+			return r
+		}
+		return '-'
+	}
+	name = strings.Map(plain, strings.ToLower(strings.TrimSpace(name)))
+	return cmp.Or(name[:min(len(name), 32)], "unknown")
+}
+
+// read takes the request's bytes, up to the most there may be.
+func read(w http.ResponseWriter, r *http.Request) ([]byte, int, error) {
+	body := http.MaxBytesReader(w, r.Body, MaxRequest)
+	request, err := io.ReadAll(body)
+	var large *http.MaxBytesError
+	switch {
+	case errors.As(err, &large):
+		return nil, http.StatusRequestEntityTooLarge,
+			errors.New("the request is over 65536 bytes")
+	case err != nil:
+		return nil, http.StatusBadRequest, err
+	case !json.Valid(request):
+		return nil, http.StatusBadRequest,
+			errors.New("the request is not JSON")
+	}
+	return request, http.StatusOK, nil
+}
+
+// refusal is a reply with a reason and no answer.
+func (s *Server) refusal(code int, reason string) (Reply, int) {
+	return Reply{Reason: reason, As: s.currency()}, code
+}
+
+// away is the status and reason of a question the database cannot serve.
+const away = http.StatusServiceUnavailable
+
+// work answers one request, or says why it cannot.
+func (s *Server) work(ctx context.Context, request []byte) (Reply, int) {
+	s.mu.Lock()
+	parts := s.state.parts
+	s.mu.Unlock()
+	if parts.Karl == nil {
+		return s.refusal(http.StatusServiceUnavailable,
+			"karl is still loading its index; ask again shortly")
+	}
+	// An answerer may put a failure into words rather than give an error,
+	// so the database is asked for first, each time. It costs one small
+	// read.
+	if !s.answers(ctx, parts) {
+
+		return s.refusal(away, advice["database"])
+	}
+	as := s.currency()
+	answer, err := s.config.Answerer.Answer(ctx, parts.Karl, request, as)
+	switch {
+	case err != nil && !s.answers(ctx, parts):
+		return s.refusal(away, advice["database"])
+	case err != nil:
+		return s.refusal(http.StatusInternalServerError, err.Error())
+	case len(answer) > MaxAnswer:
+		return s.refusal(http.StatusInternalServerError,
+			"the answer is over a megabyte; ask for less")
+
+	}
+	return Reply{Answer: s.concerns(answer), As: as}, http.StatusOK
+}
+
+// answers asks the database whether it is there, and notes what it says.
+func (s *Server) answers(ctx context.Context, parts Parts) bool {
+	ctx, cancel := context.WithTimeout(ctx, patience)
+	defer cancel()
+	err := parts.Ping(ctx)
+	if !errors.Is(err, context.Canceled) {
+		s.note("database", err)
+	}
+	return err == nil
+}
