@@ -18,6 +18,8 @@ func move(req Request) string {
 		return "file"
 	case strings.TrimSpace(req.Find) != "":
 		return "find"
+	case req.told():
+		return "over"
 	}
 	return "latest"
 }

@@ -13,7 +13,7 @@ import (
 // revision numbers how a session is read. Raise it when a change here, or
 // in vulture, makes the same session read differently, so that every
 // session is read again.
-const revision = "2"
+const revision = "3"
 
 // logSuffix ends the name of a database's write-ahead log.
 const logSuffix = "-wal"

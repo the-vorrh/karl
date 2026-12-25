@@ -9,7 +9,7 @@ require (
 	github.com/dustin/go-humanize v1.1.0
 	github.com/jackc/pgx/v5 v5.13.0
 	github.com/janearc/puzzlemouth v0.1.8
-	github.com/janearc/vulture v0.2.0
+	github.com/janearc/vulture v0.2.1
 	github.com/klauspost/compress v1.20.2
 	github.com/modelcontextprotocol/go-sdk v1.9.1
 	github.com/uber-go/tally/v4 v4.1.17

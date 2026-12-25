@@ -169,7 +169,7 @@ func ceiling(req Request, answer string) int {
 	case !strings.Contains(answer, "\n") && !strings.HasPrefix(answer, "#"):
 		return helpMost
 	}
-	return findMost
+	return req.Most()
 }
 
 // drawn has the mocks answer with drawn things.
@@ -177,6 +177,7 @@ func drawn(t *rapid.T, m *mocks, s *shelf) {
 	any := gomock.Any()
 	a := drawAnswer(t, s)
 	m.recall.EXPECT().Find(any, any, any, any).AnyTimes().Return(a, nil)
+	m.told = a
 	var calls []store.Stored
 	for _, f := range a.Found {
 		f.Event = call(drawLabel(t, "tool"), `{"p":"go.mod ZQ"}`, "1")

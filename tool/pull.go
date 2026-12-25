@@ -44,6 +44,8 @@ type pulling struct {
 	events []store.Stored
 	// target is the id of the one asked for, or zero.
 	target int64
+	// lead is a line said before the first part, about the whole.
+	lead string
 	// lost counts events that could not be read.
 	lost int
 	// more reads the events after the last, when there may be some.
@@ -180,6 +182,9 @@ func (p *pulling) byRef(ctx context.Context, name string) error {
 func (p *pulling) widen(ctx context.Context) error {
 	first := p.events[0]
 	p.target = first.ID
+	if p.q.req.Topic > 0 {
+		return p.talk(ctx, first)
+	}
 	reach := min(p.q.req.Around, aroundMost)
 	if reach == 0 {
 		if len(p.events) > 1 || !paired(first) {
@@ -229,6 +234,9 @@ func withPartner(
 
 // session starts a walk of one session, in the order of its events.
 func (p *pulling) session(ctx context.Context) error {
+	if p.q.req.Topic > 0 {
+		return refuse("topic is of a cite, not of a session")
+	}
 	// An id that means no session is left as it is, and finds nothing.
 	key, err := p.q.identified(ctx, p.thing)
 	if err != nil {

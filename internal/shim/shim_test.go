@@ -64,7 +64,7 @@ func call(
 // TestOneTool lists what the shim offers and calls it.
 //
 //	tests: Run
-//	behaviour: offers one tool, as tool declares it, and passes a call on
+//	behaviour: offers one tool, declared as one that reads, and passes a call on
 //	ft:id=karl.internal.shim.one_tool
 //	ft:role=correctness
 //	ft:inputs=inline
@@ -83,6 +83,10 @@ func TestOneTool(t *testing.T) {
 	if err != nil || len(listed.Tools) != 1 || listed.Tools[0].Name != "karl" ||
 		listed.Tools[0].Description != tool.Description {
 		t.Fatalf("listed %+v, %v", listed, err)
+	}
+	if is := listed.Tools[0].Annotations; is == nil || !is.ReadOnlyHint ||
+		is.OpenWorldHint == nil || *is.OpenWorldHint {
+		t.Errorf("declared as %+v, not as one that only reads", is)
 	}
 	got, failed := call(t, s, map[string]any{"find": "a"})
 	bare, also := call(t, s, nil)

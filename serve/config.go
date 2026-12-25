@@ -74,7 +74,9 @@ type Config struct {
 	Book Book
 	// Logger may be nil, and then nothing is logged.
 	Logger *slog.Logger
-	Timing Timing
+	// Journal is told of each question and its answer, and may be nil.
+	Journal *slog.Logger
+	Timing  Timing
 }
 
 // filled gives each zero timing its default.

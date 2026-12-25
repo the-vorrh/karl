@@ -198,3 +198,39 @@ func Example_restore() {
 	fmt.Println(asked("restore", "--dry-run"))
 	// Output: 1
 }
+
+// Example_wake wakes with no database named, by hand and then as a hook,
+// which ends well whatever is wrong.
+//
+//	tests: verbs.wake
+//	behaviour: exits 1 with no database set, and 0 as a hook
+//	ft:id=karl.cmd.example.wake
+//	ft:role=correctness
+//	ft:inputs=inline
+//	ft:constraints=deterministic
+//	ft:objective=none
+//	ft:no-antitest=already-negative-case
+//	added: 2026-12-24
+func Example_wake() {
+	fmt.Println(asked("wake", "--dry-run"))
+	fmt.Println(asked("wake", "--hook"))
+	// Output:
+	// 1
+	// 0
+}
+
+// Example_journal asks what karl was asked, where it never was.
+//
+//	tests: verbs.journal
+//	behaviour: needs no karl running, and says when nothing is written
+//	ft:id=karl.cmd.example.journal
+//	ft:role=correctness
+//	ft:inputs=inline
+//	ft:constraints=deterministic
+//	ft:objective=none
+//	ft:no-antitest=already-negative-case
+//	added: 2026-12-24
+func Example_journal() {
+	fmt.Println(asked("journal", "--dir", "/nowhere"))
+	// Output: 0
+}

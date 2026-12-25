@@ -44,6 +44,7 @@ func holding(t *testing.T, found ...recall.Found) serve.Karl {
 	got := recall.Answer{Found: found, Total: len(found),
 		Moments: len(found)}
 	karl.EXPECT().Find(any, any, any, any).AnyTimes().Return(got, nil)
+	karl.EXPECT().Over(any, any, any).AnyTimes().Return(got, nil)
 	return karl
 }
 
@@ -129,7 +130,8 @@ func TestAnswerIsTheTools(t *testing.T) {
 	g := measure.New(measure.Config{Scope: scope})
 	for request, move := range map[string]string{
 		`{"find":"quokka"}`: "tool.find",
-		`{"from":"2001"}`:   "tool.latest",
+		`{"to":"2001"}`:     "tool.latest",
+		`{"from":"2001"}`:   "tool.over",
 	} {
 		ctx, m := measure.Begin(measure.With(t.Context(), g), "asked")
 		got, err := answer.Answerer{Zone: time.UTC}.Answer(
@@ -160,24 +162,60 @@ func TestBehindIsSaid(t *testing.T) {
 	karl := holding(t)
 	for cause, want := range map[serve.Cause]string{
 		serve.Loading: "none\nkarl is still loading; this may be incomplete",
-		serve.Waiting: "none\nkarl is behind: 2 sources wait to be read",
-		serve.Disk:    "none\nkarl is behind: the disk is nearly full",
+		serve.Waiting: "none\nkarl has read all up to 2001-02-03 " +
+			"04:05; 2 sessions have newer lines",
+		serve.Disk: "none\nkarl is behind: the disk is nearly full",
 		serve.Index: "none\nkarl is behind: its index is not up to " +
 			"date",
 		serve.Failing: "none", "": "none",
 	} {
-		as := serve.Currency{Cause: cause, Waiting: 2}
+		as := serve.Currency{Cause: cause, Waiting: 2, Current: read}
 		got := ask(t, karl, `{"find":"quokka"}`, as)
 		if got != want || len(got) > 80 {
 			t.Errorf("%q: got %q of %d bytes", cause, got, len(got))
 		}
 	}
-	one := serve.Currency{Cause: serve.Waiting, Waiting: 1}
+	one := serve.Currency{Cause: serve.Waiting, Waiting: 1, Current: read}
 	got := ask(t, karl, `{"find":"quokka"}`, one)
-	if got != "none\nkarl is behind: 1 source waits to be read" {
+	if !strings.HasSuffix(got, "; 1 session has newer lines") {
 		t.Errorf("got %q", got)
 	}
 }
+
+// TestAnOldTimeIsNotInDoubt asks, with newer lines waiting, of a time long
+// before them, and of one that is not.
+//
+//	tests: Answerer.Answer, Request.Before
+//	behaviour: says nothing of newer lines where they cannot matter
+//	anti-test of: TestBehindIsSaid
+//	ft:id=karl.internal.answer.old
+//	ft:role=regression
+//	ft:inputs=inline
+//	ft:constraints=deterministic
+//	ft:objective=none
+//	added: 2026-12-24
+func TestAnOldTimeIsNotInDoubt(t *testing.T) {
+	t.Parallel()
+	karl := holding(t)
+	for request, doubted := range map[string]bool{
+		`{"find":"quokka","to":"2001-01"}`:    false,
+		`{"find":"quokka","to":"2001-02-03"}`: true,
+		`{"find":"quokka"}`:                   true,
+	} {
+		for cause, says := range map[serve.Cause]bool{
+			serve.Waiting: doubted, serve.Loading: true,
+		} {
+			as := serve.Currency{Cause: cause, Waiting: 2, Current: read}
+			got := ask(t, karl, request, as)
+			if strings.Contains(got, "\nkarl ") != says {
+				t.Errorf("%s, %s: %q", request, cause, got)
+			}
+		}
+	}
+}
+
+// read is when karl last had everything, in a made up year.
+var read = time.Date(2001, 2, 3, 4, 5, 6, 0, time.UTC)
 
 // full is a karl whose answer fills a listing to its ceiling.
 func full(t *testing.T) serve.Karl {

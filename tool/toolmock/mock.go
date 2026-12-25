@@ -75,6 +75,21 @@ func (mr *MockRecallMockRecorder) Naming(ctx, asked, span, limit any) *gomock.Ca
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Naming", reflect.TypeOf((*MockRecall)(nil).Naming), ctx, asked, span, limit)
 }
 
+// Over mocks base method.
+func (m *MockRecall) Over(ctx context.Context, span stream.Span, most int) (recall.Answer, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "Over", ctx, span, most)
+	ret0, _ := ret[0].(recall.Answer)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// Over indicates an expected call of Over.
+func (mr *MockRecallMockRecorder) Over(ctx, span, most any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Over", reflect.TypeOf((*MockRecall)(nil).Over), ctx, span, most)
+}
+
 // Unreadable mocks base method.
 func (m *MockRecall) Unreadable(ctx context.Context, span stream.Span) (recall.Gaps, error) {
 	m.ctrl.T.Helper()

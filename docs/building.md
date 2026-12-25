@@ -6,9 +6,11 @@ each package has one job, and says so in its package comment.
 | --- | --- | --- |
 | `stream` | what karl adds around vulture's events | nothing of karl's |
 | `measure` | what everything took, and how much there was | nothing of karl's |
+| `journal` | what karl was asked and answered, in a file for each day | nothing of karl's |
 | `store` | vulture's events in Postgres, as in [store.md](store.md) | `stream`, `measure` |
 | `search` | text search over numbered documents | `search/segment` |
 | `search/segment` | a part of an index in a file, and its manifest | nothing of karl's |
+| `topic` | how far a talk stays on its subject | `search` |
 | `archive` | imported conversations, from keel's files | `stream` |
 | `sessions` | live harness sessions, through vulture | `stream` |
 | `lines` | conversations kept as vulture's events, a line each | `stream` |
@@ -16,14 +18,15 @@ each package has one job, and says so in its package comment.
 | `recall` | words within a span | `stream`, `store`, `search` |
 | `generate` | made-up streams for tests, with the answers to questions about them | `stream` |
 | `export` | the store written as a ChatGPT export, as in [export.md](export.md) | `stream`, `store` |
+| `wake` | the page an agent reads as it comes back | `stream`, `store` |
 | `backup` | all the store holds in one file, as in [backup.md](backup.md) | `store` |
-| `tool` | what an agent calls: a request in, thin text out | `stream`, `store`, `recall` |
-| `serve` | the one karl process: keeps it current and answers | `stream`, `store`, `archive`, `lines`, `sessions`, `collect`, `recall`, `measure` |
+| `tool` | what an agent calls: a request in, thin text out | `stream`, `store`, `recall`, `topic` |
+| `serve` | the one karl process: keeps it current and answers | `stream`, `store`, `archive`, `lines`, `sessions`, `collect`, `recall`, `measure`, `journal` |
 | `internal/client` | what the verbs ask of a running karl | `serve` |
 | `internal/answer` | joins `tool` to `serve`, and says when karl is behind | `tool`, `serve`, `measure` |
 | `internal/meter` | what the service measures, written down and read back | `measure`, `serve` |
 | `internal/shim` | the MCP server a harness starts | `tool`, `serve` |
-| `internal/show` | state, slow ones and stats as plain text | `serve`, `measure` |
+| `internal/show` | state, slow ones, stats and the journal as plain text | `serve`, `measure`, `journal` |
 | `skill` | when an agent should reach for karl, and how | nothing |
 | `cmd/karl` | the verbs, on puzzlemouth, and the server | all of them |
 
@@ -283,6 +286,8 @@ answers rightly, and leaves it alone the rest of the time.
     //   pull   a cite, with or without #, a session id, with or without
     //          its platform, or the string for a next part
     //   around how many events either side of a pull
+    //   topic  with a cite, the talk it is part of: 1 for a first look, 2
+    //          and more for wider. it says why it stops at each end
     //   file   a path: the calls that acted on it, newest first,
     //          subagents' among them, with counts by tool and of mentions,
     //          and why any may be missing. all lists the mentions too
@@ -312,6 +317,7 @@ every verb, flag and setting is puzzlemouth's.
     karl find WORDS… | pull CITE | file PATH              asking it
     karl state | slow | stats                             about karl
     karl update                                           look now
+    karl wake [--home DIR,WAS…] [--hook]                 where you left off
     karl export                                           a copy out
     karl mcp                                              for a harness
 
@@ -345,6 +351,15 @@ database itself: see [export.md](export.md).
 karl looks over its sources every 30 s. `karl update` has it look at once,
 waits until what it finds is stored and can be searched, and says what came
 and what failed. nothing new is an answer too.
+
+`karl wake` reads the database itself, once karl has caught up. `--hook` is for
+Claude Code's SessionStart hook, with the matcher `startup|clear|compact`:
+
+    {"type": "command", "command": "karl wake --hook"}
+
+codex has the same hook, but files its transcripts by day and not by
+directory, so there it is told the home: `karl wake --hook --home DIR`. an
+agent that has moved is given its old homes too, after a comma.
 
 `person` names the one person here: lines then say "quill to ada", and
 `who` or `by` with that name finds what they said. unset, they are

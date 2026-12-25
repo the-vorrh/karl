@@ -170,7 +170,8 @@ func (st *state) currency(failed int) Currency {
 		c.Cause, c.Why = Index, advice["index"]
 	case st.waiting > 0:
 		c.Cause = Waiting
-		c.Why = fmt.Sprintf("%d sources wait to be read", st.waiting)
+		c.Why = fmt.Sprintf("%d sources have newer lines to read",
+			st.waiting)
 	case failed > 0:
 		c.Cause = Failing
 		c.Why = fmt.Sprintf("%d sources could not be read", failed)

@@ -20,6 +20,11 @@ func (p *pulling) page(ctx context.Context) (string, error) {
 	})
 	i, offset := max(i, 0), p.from.offset
 	var out strings.Builder
+	if p.from.ref == "" {
+		out.WriteString(p.lead)
+	} else {
+		p.lead = ""
+	}
 	for ; ; i++ {
 		s, found, err := p.event(ctx, i)
 		if err != nil || !found {
@@ -63,7 +68,7 @@ func (p *pulling) write(
 	out *strings.Builder, s store.Stored, from int,
 ) (stop bool, next, left int) {
 	mark := ""
-	if s.ID == p.target && p.q.req.Around > 0 {
+	if s.ID == p.target && p.q.req.Around+p.q.req.Topic > 0 {
 		mark = "> "
 	}
 	head, text := p.q.header(s, mark), body(s.Event, p.q.req.All)
@@ -71,7 +76,7 @@ func (p *pulling) write(
 	room := pullMost - moreMost - out.Len() - len(head)
 	marked, used := take(text[from:], room)
 	left = len(text) - from - used
-	if out.Len() > 0 && (left > 0 || room < 0) {
+	if out.Len() > len(p.lead) && (left > 0 || room < 0) {
 		return true, from, len(text) - from
 	}
 	out.WriteString(head + marked)
@@ -94,6 +99,9 @@ func (p *pulling) further(s store.Stored, from, left int) string {
 	}
 	if p.q.req.Around > 0 {
 		ask += fmt.Sprintf(`,"around":%d`, p.q.req.Around)
+	}
+	if p.q.req.Topic > 0 {
+		ask += fmt.Sprintf(`,"topic":%d`, p.q.req.Topic)
 	}
 	what := "more"
 	if from > 0 {

@@ -71,9 +71,15 @@ func check(req Request) error {
 	switch {
 	case req.Around < 0:
 		return refuse("around cannot be negative")
+	case req.Topic < 0:
+		return refuse("topic is 1, or more for wider")
+	case req.Topic > 0 && (req.Pull == "" || req.Around > 0):
+		const say = `topic goes with pull alone: ` +
+			`{"pull":"#…","topic":1}`
+		return refuse(say)
 	case req.Pull != "" &&
 		(spanned || req.Find != "" || req.File != "" || req.By != ""):
-		return refuse("pull goes alone, or with around")
+		return refuse("pull goes alone, or with around or topic")
 	case req.Pull == "" && req.Around != 0:
 		return refuse(`around goes with pull: {"pull":"#…","around":3}`)
 	case req.File != "" && (req.Find != "" || req.By != ""):
@@ -260,4 +266,11 @@ func distance(a, b string) int {
 		}
 	}
 	return row[len(y)]
+}
+
+// Before reports whether a request asks only of what was before a time, by
+// a clock in zone.
+func (r Request) Before(at time.Time, zone *time.Location) bool {
+	q := question{req: r, zone: cmp.Or(zone, time.UTC)}
+	return q.when() == nil && !q.span.To.IsZero() && !q.span.To.After(at)
 }

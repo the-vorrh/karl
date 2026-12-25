@@ -23,6 +23,16 @@ type Client struct {
 	http *http.Client
 	// harness says who asks, and may be empty.
 	harness string
+	// session and home are the asker's, and may be empty.
+	session, home string
+}
+
+// From is the client, saying for karl's journal which session asks, and
+// from what directory.
+func (c *Client) From(session, home string) *Client {
+	from := *c
+	from.session, from.home = session, home
+	return &from
 }
 
 // As is the client, saying which harness asks, for karl's measuring.
@@ -72,8 +82,13 @@ func (c *Client) call(
 	if err != nil {
 		return err
 	}
-	if c.harness != "" {
-		request.Header.Set(harnessHeader, c.harness)
+	for name, value := range map[string]string{
+		harnessHeader: c.harness, sessionHeader: escaped(c.session),
+		homeHeader: escaped(c.home),
+	} {
+		if value != "" {
+			request.Header.Set(name, value)
+		}
 	}
 	response, err := c.http.Do(request)
 	absent := errors.Is(err, syscall.ENOENT)

@@ -50,6 +50,12 @@ func everyKind() []stream.Kind {
 // find gives the moments that match, or the latest when there are no
 // words.
 func (q *question) find(ctx context.Context) (string, error) {
+	if q.req.told() {
+		text, err := q.over(ctx)
+		if text != "" || err != nil {
+			return text, err
+		}
+	}
 	span := q.span
 	if q.req.Find == "" && q.req.All {
 		span.Kinds = everyKind()

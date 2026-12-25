@@ -1,6 +1,7 @@
 package tool
 
 import (
+	"cmp"
 	"slices"
 	"strings"
 
@@ -88,6 +89,8 @@ type sheet struct {
 	head, tail []string
 	// lines are the events.
 	lines []entry
+	// most is the most bytes it takes, or zero for a find's.
+	most int
 	// spare are narrowings, dropped from the end when there is no room.
 	spare []string
 }
@@ -106,7 +109,7 @@ func (p sheet) used() int {
 
 // room is how many bytes of words each line may quote.
 func (p sheet) room() int {
-	return (findMost - p.used()) / max(len(p.lines), 1)
+	return (cmp.Or(p.most, findMost) - p.used()) / max(len(p.lines), 1)
 }
 
 // render fits the sheet. Snippets are shortened first, then narrowings and

@@ -15,6 +15,7 @@ import (
 	"github.com/janearc/karl/internal/client"
 	"github.com/janearc/karl/internal/shim"
 	"github.com/janearc/karl/internal/show"
+	"github.com/janearc/karl/journal"
 	"github.com/janearc/karl/serve"
 	"github.com/janearc/karl/tool"
 	"github.com/janearc/puzzlemouth/pzm"
@@ -31,6 +32,8 @@ type verbs struct {
 	// open opens the database, and errs is the error stream.
 	open opener
 	errs io.Writer
+	// wakes opens it for wake.
+	wakes waker
 }
 
 // The flags the verbs share.
@@ -53,6 +56,7 @@ func (v verbs) declare(t *pzm.Tool) {
 	v.telling(t)
 	v.giving(t)
 	v.updating(t)
+	v.waking(t)
 }
 
 // updating adds update.
@@ -100,6 +104,8 @@ func (v verbs) giving(t *pzm.Tool) {
 func (v verbs) asking(t *pzm.Tool) {
 	by := pzm.Value("by", verb.NoShort, "person or agent")
 	around := pzm.Value("around", verb.NoShort, "events either side")
+	topic := pzm.Value("topic", verb.NoShort,
+		"1 for the talk it is part of, more for wider")
 	only := pzm.Value("tool", verb.NoShort, "only this tool's calls")
 	t.Declare(pzm.NewCommand("find", "finds what was said or done",
 		findPage, "Example_find", quiet, v.find).
@@ -109,7 +115,7 @@ func (v verbs) asking(t *pzm.Tool) {
 	t.Declare(pzm.NewCommand("pull", "gives one thing whole, by its cite",
 		pullPage, "Example_pull", quiet, v.pull).
 		WithArguments(pzm.Word("CITE")).
-		WithFlags(dirFlag, allFlag, around))
+		WithFlags(dirFlag, allFlag, around, topic))
 	t.Declare(pzm.NewCommand("file", "finds the calls that named a file",
 		filePage, "Example_file", quiet, v.file).
 		WithArguments(pzm.Word("PATH")).
@@ -117,7 +123,7 @@ func (v verbs) asking(t *pzm.Tool) {
 			lookupsFlag))
 }
 
-// telling adds state, slow, stats and mcp.
+// telling adds state, slow, stats, journal and mcp.
 func (v verbs) telling(t *pzm.Tool) {
 	hours := pzm.Value("hours", verb.NoShort, "how far back, or 24")
 	limit := pzm.Value("limit", verb.NoShort, "how many, or 10")
@@ -133,6 +139,13 @@ func (v verbs) telling(t *pzm.Tool) {
 		statsPage, "Example_stats", quiet, v.stats).
 		WithArguments().WithFlags(dirFlag, pzm.Switch("stages",
 		verb.NoShort, "the stages of each operation too")))
+	t.Declare(pzm.NewCommand("journal", "shows what was asked and answered",
+		journalPage, "Example_journal", quiet, v.journal).
+		WithArguments().WithFlags(dirFlag, hours, limit,
+		pzm.Value("of", verb.NoShort,
+			"only one asker: a home, a session or a harness"),
+		pzm.Switch("answers", verb.NoShort,
+			"each answer whole, as it was given")))
 	t.Declare(pzm.NewCommand("mcp", "serves a harness the karl tool",
 		mcpPage, "Example_mcp", waits, v.mcp).
 		WithArguments().WithFlags(dirFlag))
@@ -202,8 +215,12 @@ func (v verbs) pull(call pzm.Call) error {
 	if err != nil {
 		return err
 	}
+	topic, err := number(call, "topic", 0)
+	if err != nil {
+		return err
+	}
 	return v.ask(call, tool.Request{Pull: call.Words("CITE")[0],
-		Around: around, All: call.On("all")})
+		Around: around, Topic: topic, All: call.On("all")})
 }
 
 // file is karl file.
@@ -264,6 +281,26 @@ func (v verbs) slow(call pzm.Call) error {
 		return errors.New(got.Reason)
 	}
 	return show.Slow(call.Out(), got.Stories, hours, time.Local)
+}
+
+// journal is karl journal. It reads the files, so it works when karl does
+// not.
+func (v verbs) journal(call pzm.Call) error {
+	hours, one := number(call, "hours", 24)
+	limit, two := number(call, "limit", 10)
+	dir, err := v.folder(call)
+	if err := errors.Join(one, two, err); err != nil {
+		return err
+	}
+	of := call.Value("of")
+	keep := func(e journal.Entry) bool { return of == "" || e.By(of) }
+	since := time.Now().Add(-time.Duration(hours) * time.Hour)
+	got, err := journal.Read(dir, since, limit, keep)
+	if err != nil {
+		return err
+	}
+	return show.Journal(call.Out(), got, hours, call.On("answers"),
+		time.Local)
 }
 
 // stats is karl stats.

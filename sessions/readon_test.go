@@ -364,8 +364,8 @@ func replied(content string) string {
 	return `"message":{"role":"assistant","content":` + content + `}`
 }
 
-// colliding makes a transcript in which a later call reads to vulture as a
-// copy of another turn, having its role, size of content and time.
+// colliding makes a transcript in which a later call is a copy of an
+// earlier one, having its role, content and time.
 //
 // The copy is therefore no call, and a result answers the first one. The
 // copy names a version or not, so that karl remembers it or looks it up.
@@ -374,9 +374,7 @@ func colliding(versioned bool) string {
 	if versioned {
 		copied = `"version":"1.0",` + copied
 	}
-	words := `"` + strings.Repeat("a", len(called)-2) + `"`
-	return made("assistant", "made-up-first", 1, replied(called)) +
-		made("assistant", "made-up-words", 2, replied(words)) +
+	return made("assistant", "made-up-first", 2, replied(called)) +
 		made("system", "made-up-fold", 3,
 			`"subtype":"compact_boundary"`) +
 		made("assistant", "made-up-copy", 2, copied) +

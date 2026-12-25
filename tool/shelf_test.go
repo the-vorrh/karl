@@ -132,6 +132,8 @@ type mocks struct {
 	gapsErr error
 	// ids are the sessions the store knows each asked id to mean.
 	ids map[string][]store.Identity
+	// told is how recall says a time went.
+	told recall.Answer
 }
 
 // reporter is what a test and a property both offer.
@@ -159,6 +161,11 @@ func mocked(t reporter) (*mocks, Karl) {
 			recall.Gaps, error) {
 			return m.gaps, m.gapsErr
 		})
+	m.recall.EXPECT().Over(gomock.Any(), gomock.Any(), stretchesMost).
+		AnyTimes().DoAndReturn(func(context.Context, stream.Span, int) (
+		recall.Answer, error) {
+		return m.told, nil
+	})
 	m.store.EXPECT().Names(gomock.Any()).AnyTimes().
 		Return([]store.Named{{Name: "ada"}, {Name: "bo"}}, nil)
 	return m, Karl{Recall: m.recall, Store: m.store, Zone: time.UTC}

@@ -1,0 +1,42 @@
+# changelog
+
+## v0.0.2
+
+- messages that vulture v0.2.0 took for copies are no longer lost: after a
+  compaction, a second message of the same sender, time and length was left
+  out though it said something else. this needs vulture v0.2.1
+- karl reads every session once more after this upgrade, to find what was left
+  out. it takes a while on a long history, and adds only what was missing
+- `karl wake` tells an agent where it left off: its own last words, the files
+  it wrote and what the person said to it, quoted and not summed up. `--hook`
+  is for a SessionStart hook, in claude code or codex. `--home NEW,OLD` is for
+  an agent that has moved
+- `karl pull CITE --topic 1` gives the talk a cite is part of, as far as it
+  stays on its subject, and says why it stops at each end. `--topic 2` and
+  more go wider. the tool that agents call has `topic` too
+- the `karl` tool tells a harness that it only reads and stays on this
+  machine, so a harness that asks about each call has less reason to
+- asked only for a time, as `karl find --from 2024-03-05`, karl tells how it
+  went: up to 12 stretches of talk in order, each with how much was said and
+  how to read it. it used to give a busy morning as one line
+- `karl journal` shows what karl was asked, by whom, and what it answered,
+  word for word with `--answers`. troubles are there too. it is a file for
+  each day in `journal`, in karl's folder, and needs no karl running
+- a demo in the readme, with the tapes and scripts that make it in `docs/demo`
+- `contrib/RUNBOOK.md` is a sample runbook: starting, restarting, upgrading,
+  backing up, and what to do when something is wrong
+- when conversations are going on, an answer says up to when karl has read
+  everything, not that it is behind, and says nothing when the time asked for
+  is before that
+- `game build signed` builds karl and signs it with the ssh key git signs
+  with, for `karl --who` to check
+
+## v0.0.1
+
+- the first release: one searchable history of claude code, codex, gemini,
+  opencode, crush and agy sessions, kept in Postgres
+- `find`, `pull` and `file` ask it, from a shell or through one MCP tool.
+  every answer is quoted from the record, with a date, a name and a cite
+- `state` says how far behind karl is, and whether anything read did not
+  reach the database
+- `backup` and `restore`, and `export` as a ChatGPT `conversations.json`

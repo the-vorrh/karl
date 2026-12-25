@@ -50,12 +50,16 @@ func run(args []string) int {
 
 // dial is a client of the karl whose folder is dir.
 func dial(dir, harness string) client.Karl {
-	return serve.NewClient(dir).As(harness)
+	// Claude Code tells what it starts which session it is. For others the
+	// directory says whose home it is.
+	at, _ := os.Getwd()
+	return serve.NewClient(dir).As(harness).
+		From(os.Getenv("CLAUDE_CODE_SESSION_ID"), at)
 }
 
 // newWorld is what a tool is built from.
 func newWorld(set settings, d client.Dial) *world {
 	return &world{set: set, dial: d, open: openStore, errs: os.Stderr,
-		vault: openVault,
+		vault: openVault, wakes: openWaking,
 		meter: meter.New(set.Database, time.Now)}
 }

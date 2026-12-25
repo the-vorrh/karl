@@ -9,7 +9,7 @@ import (
 
 // vultureRead is the vulture whose readers claudeMarks and codexMarks
 // follow. A new release may carry something new from line to line.
-const vultureRead = "v0.2.0"
+const vultureRead = "v0.2.1"
 
 // readOnRevision numbers what a saved state means. A state of another is
 // not read on from, so raising any part drops every state and index.

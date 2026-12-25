@@ -25,6 +25,8 @@ type world struct {
 	errs io.Writer
 	// vault opens it to back up and restore.
 	vault vaults
+	// wakes opens it for wake.
+	wakes waker
 }
 
 // quiet is what a verb that only reads does to the machine.
@@ -40,7 +42,8 @@ func (w *world) tool() *pzm.Tool {
 	s := &service{set: w.set, meter: w.meter}
 	daemon.New(w.set.port()).WithReporter(w.meter).
 		WithHook(s.start, s.stop).Declare(t)
-	v := verbs{dial: w.dial, get: get, open: w.open, errs: w.errs}
+	v := verbs{dial: w.dial, get: get, open: w.open, errs: w.errs,
+		wakes: w.wakes}
 	v.declare(t)
 	keeping{get: get, open: w.vault}.declare(t)
 	return t

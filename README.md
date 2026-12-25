@@ -10,6 +10,13 @@ a coding agent forgets. its session fills up and is summarized, or ends, and
 the next one starts with nothing. the transcripts are still on your disk, but
 each harness writes its own kind, and an agent sees only its own.
 
+![claude code is told that the orca is named Biscuit, and crush, in a new session, is asked her name and gives it. codex is told that Biscuit is afraid of the moon. opencode and claude code are asked what the orca is afraid of; both say the moon, and that codex was told.](docs/assets/demo.gif)
+
+four agents, one memory. two are told something, and three are asked for what
+they were not told. the answers are the models' own: Haiku 5.5 in claude code,
+a local model in the rest. the waits are cut, and robin and the orca are
+invented. [how it was made](docs/demo/README.md).
+
 karl reads them all into one database, and answers questions about them in a
 few lines, each with a date, a name and a cite.
 
@@ -152,12 +159,14 @@ remembers for everyone.
 | harnesses | claude code, codex | everything vulture reads |
 | kept in | files, in the agent's record | one Postgres database |
 | runs | from hooks, at each compaction | as a service, all the time |
-| writes | handoffs and themes, to be read on waking | nothing for a session |
+| writes | handoffs and themes, to be read on waking | nothing ahead: `karl wake` makes the page when it is asked |
 | a model | a local one can sum up an answer | none |
 
-karl takes over the looking up. it doesn't write a handoff, or tell an agent
-what to read when it wakes, so an agent that relies on those still needs
-keel. the two can run side by side. `archive` in karl's config reads the
+karl takes over the looking up, and the waking. `karl wake` tells an agent where
+it left off: its own last words, the files it wrote, and what the person said.
+it quotes and does not sum up, so what is still open is the agent's to keep.
+
+the two can run side by side. `archive` in karl's config reads the
 imported conversations that keel keeps as files.
 
 ## getting it running
@@ -207,7 +216,10 @@ start it:
 there is no import step. karl reads every source you named, newest first,
 and then looks again every 30 seconds. a long history takes a while; answers
 given meanwhile say that karl is still loading. `karl update` looks at once
-and says what came. `karl stop` stops it. after a reboot, start it again.
+and says what came.
+
+for restarting, upgrading and what to do when something is wrong, there is a
+sample runbook to copy: [contrib/RUNBOOK.md](contrib/RUNBOOK.md).
 
 ## connecting a harness
 
@@ -262,7 +274,10 @@ it exits with an error for `missing` and `alarm`. a `known` line in the
 config quiets an alarm you have looked at. `karl status` and `karl health`
 only say whether the service is up, so run `state` to check.
 
-answers to agents say when karl is behind. they do not carry the alarms.
+answers to agents say up to when karl has read everything, if newer lines are
+waiting. they do not carry the alarms.
+
+`karl journal` shows what karl was asked, by whom, and what it answered.
 
 `karl slow` shows the slowest work and `karl stats` compares this week with
 last. `karl logs` shows recent log lines.
@@ -295,9 +310,12 @@ session names. any secret that passed through a session is in there. nothing
 is redacted, and there is no command to delete anything.
 
 the events are in the database you named, with timings that include the
-words and paths of slow questions. the search index is in `dir`, a token for
-the service's controls in `~/.local/state/karl`, and backups and exports
-wherever you write them.
+words and paths of slow questions. the search index is in `dir`, and so is
+`journal`, a file for each day with every question and its whole answer. karl
+never deletes those files, and you can. they are not in a backup.
+
+a token for the service's controls is in `~/.local/state/karl`, and backups and
+exports are wherever you write them.
 
 what leaves the machine:
 
@@ -321,6 +339,6 @@ windows.
 [how it is built](docs/building.md), [what is read and left
 out](docs/reading.md), [the store](docs/store.md), [backup and
 restore](docs/backup.md), [export](docs/export.md),
-[measuring](docs/measuring.md).
+[measuring](docs/measuring.md), [changelog](CHANGELOG.md).
 
 ![small. practical. miracles.](docs/assets/closing.png)

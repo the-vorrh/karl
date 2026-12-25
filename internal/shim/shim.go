@@ -33,14 +33,19 @@ const Absent = "karl is not running, so nothing can be recalled. " +
 	"run `karl start`, then ask again"
 
 // Run serves MCP on in and out until in ends. Nothing else is written to
-// out.
+// out. The tool is declared as it is, one that only reads and stays on this
+// machine: a harness told nothing has to suppose the worst of each call.
 func Run(
 	ctx context.Context, in io.Reader, out io.Writer,
 	version string, dial Dial,
 ) error {
 	server := mcp.NewServer(
 		&mcp.Implementation{Name: "karl", Version: version}, nil)
+	closed := false
 	server.AddTool(&mcp.Tool{Name: "karl", Description: tool.Description,
+		Annotations: &mcp.ToolAnnotations{Title: "karl",
+			ReadOnlyHint: true, IdempotentHint: true,
+			OpenWorldHint: &closed},
 		InputSchema: json.RawMessage(tool.Schema)}, dial.call)
 	return server.Run(ctx, &mcp.IOTransport{
 		Reader: io.NopCloser(in), Writer: open{out}})

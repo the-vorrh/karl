@@ -299,6 +299,21 @@ func (mr *MockKarlMockRecorder) Nearest(ctx, at, span any) *gomock.Call {
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Nearest", reflect.TypeOf((*MockKarl)(nil).Nearest), ctx, at, span)
 }
 
+// Over mocks base method.
+func (m *MockKarl) Over(ctx context.Context, span stream.Span, most int) (recall.Answer, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "Over", ctx, span, most)
+	ret0, _ := ret[0].(recall.Answer)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// Over indicates an expected call of Over.
+func (mr *MockKarlMockRecorder) Over(ctx, span, most any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Over", reflect.TypeOf((*MockKarl)(nil).Over), ctx, span, most)
+}
+
 // Refs mocks base method.
 func (m *MockKarl) Refs(ctx context.Context, prefix string, limit int) ([]store.Stored, error) {
 	m.ctrl.T.Helper()

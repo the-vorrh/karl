@@ -28,6 +28,7 @@ nothing, so a field vulture adds later is kept without a change here.
         (before, after *Stored, err error)
     (*Store) Names(ctx) ([]Named, error)
     (*Store) Standing(ctx) ([]Standing, error)   // every session's row
+    (*Store) Housed(ctx, project string) ([]Housed, error)  // latest first
     (*Store) Holdings(ctx, sessions []int64) (map[int64][]int64, error)
     (*Store) Mark(ctx, source string) (string, error)
     (*Store) SetMark(ctx, source, mark string) error

@@ -31,6 +31,8 @@ const (
 type Karl interface {
 	Find(ctx context.Context, query string, span stream.Span, limit int) (
 		recall.Answer, error)
+	Over(ctx context.Context, span stream.Span, most int) (
+		recall.Answer, error)
 	Naming(ctx context.Context, asked recall.Asked, span stream.Span,
 		limit int) (recall.Naming, error)
 	Unreadable(ctx context.Context, span stream.Span) (recall.Gaps, error)
@@ -90,8 +92,13 @@ func send(w http.ResponseWriter, code int, body any) {
 	_ = json.NewEncoder(w).Encode(body)
 }
 
-// harnessHeader carries who asks, for the measuring.
-const harnessHeader = "Karl-Harness"
+// These carry who asks: harnessHeader for the measuring and the journal, and
+// the session and its directory, escaped, for the journal alone.
+const (
+	harnessHeader = "Karl-Harness"
+	sessionHeader = "Karl-Session"
+	homeHeader    = "Karl-Home"
+)
 
 // ask takes one question through its wait, its work and its writing, each
 // timed. A client that goes away ends the request's context, and so the
@@ -104,17 +111,27 @@ func (s *Server) ask(
 	defer m.End(&failed)
 	measure.TagAlone(ctx, "harness",
 		harness(r.Header.Get(harnessHeader)))
+	began := s.now()
 	request, code, err := read(w, r)
 	if err != nil {
 		failed = err
-		send(w, code, Reply{Reason: err.Error(), As: s.currency()})
+		reply := Reply{Reason: err.Error(), As: s.currency()}
+		send(w, code, reply)
+		s.jot(r, nil, reply, began)
 		return
 	}
-	free, failed := wait(ctx, busy)
-	if failed == nil {
-		defer free()
-		failed = s.answered(ctx, w, request)
+	free, err := wait(ctx, busy)
+	if failed = err; failed != nil {
+		s.jot(r, request, Reply{Reason: "gave up waiting: " +
+			failed.Error()}, began)
+		return
 	}
+	defer free()
+	reply := s.answered(ctx, w, request)
+	if reply.Reason != "" {
+		failed = errors.New(reply.Reason)
+	}
+	s.jot(r, request, reply, began)
 }
 
 // wait takes a place among the questions being worked on.
@@ -128,21 +145,17 @@ func wait(ctx context.Context, busy chan struct{}) (func(), error) {
 	}
 }
 
-// answered works out the reply and writes it, and says why there was no
-// answer, when there was none.
+// answered works out the reply and writes it.
 func (s *Server) answered(
 	ctx context.Context, w http.ResponseWriter, request []byte,
-) error {
+) Reply {
 	done := measure.Stage(ctx, "work")
 	reply, code := s.work(ctx, request)
 	done()
 	measure.Add(ctx, "bytes", int64(len(reply.Answer)))
 	defer measure.Stage(ctx, "write")()
 	send(w, code, reply)
-	if reply.Reason != "" {
-		return errors.New(reply.Reason)
-	}
-	return nil
+	return reply
 }
 
 // harness makes a client's name fit to divide times by: short, and of a

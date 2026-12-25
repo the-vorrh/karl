@@ -39,6 +39,21 @@ Postgres's own `pg_stat_statements` and `auto_explain`.
 measuring never holds up an answer. if it can't keep up, it drops some of
 what it measured and counts what it dropped.
 
+## what was asked
+
+the measuring above keeps the words of slow questions only, and an answer can
+be quick and wrong. so karl also writes a journal, a file for each day in the
+folder `journal` in its own: every question, which harness and session asked
+it, from what directory, and the answer it was given, whole.
+
+    karl journal                  the last ten questions
+    karl journal --answers        with each answer as it was given
+    karl journal --of NAME        one home's, session's or harness's
+
+troubles, as a full disk or a database gone, are written there as they come
+and go. it is not in the database, so it can be read when the database is what
+is wrong. nothing is ever taken out of it: about 1 MB on a busy day.
+
 ## the names you will see
 
 an operation has a name, and its stages follow it.
@@ -53,6 +68,7 @@ an operation has a name, and its stages follow it.
   index catching up. it counts merges put off for want of disk (`refused`) or
   memory (`deferred`).
 - **recall.open**: segments.
+- **recall.over, tool.over**: how a time went, cut into stretches.
 - **tool.find, tool.latest, tool.file, tool.pull**: what an agent asked for,
   and the bytes it was given.
 - **an answer to an agent**: wait, work, write, and which harness asked.

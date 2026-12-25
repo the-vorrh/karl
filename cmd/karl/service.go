@@ -4,11 +4,14 @@ package main
 
 import (
 	"context"
+	"errors"
+	"log/slog"
 	"runtime"
 	"time"
 
 	"github.com/janearc/karl/internal/answer"
 	"github.com/janearc/karl/internal/meter"
+	"github.com/janearc/karl/journal"
 	"github.com/janearc/karl/measure"
 	"github.com/janearc/karl/serve"
 	"github.com/janearc/puzzlemouth/daemon"
@@ -23,6 +26,8 @@ type service struct {
 	meter  *meter.Meter
 	server *serve.Server
 	ticker *time.Ticker
+	// book is the journal.
+	book *journal.Book
 }
 
 // start begins measuring and serving. The database need not be up.
@@ -31,7 +36,16 @@ func (s *service) start(ctx context.Context, rt daemon.Runtime) error {
 		return err
 	}
 	config := s.set.serve()
-	config.Logger, config.Book = rt.Logger(), s.meter
+	// What the service says goes to the journal as well, since its own log
+	// is held in memory and ends with it.
+	s.book = journal.Open(s.set.Dir, time.Now)
+	written := s.book.Handler()
+	config.Logger = slog.New(written)
+	if own := rt.Logger(); own != nil {
+		config.Logger = slog.New(
+			slog.NewMultiHandler(own.Handler(), written))
+	}
+	config.Journal, config.Book = slog.New(written), s.meter
 	config.Answerer = answer.Answerer{
 		Zone: time.Local, Person: s.set.Person}
 	server, err := serve.New(config)
@@ -58,7 +72,8 @@ func (s *service) stop(ctx context.Context, _ daemon.Runtime) error {
 	err := s.server.Stop(ctx)
 	s.meter.Stop()
 	s.ticker.Stop()
-	return err
+	slog.New(s.book.Handler()).Info("karl has stopped")
+	return errors.Join(err, s.book.Close())
 }
 
 // memory is how much of it karl has in use, the search index for the most

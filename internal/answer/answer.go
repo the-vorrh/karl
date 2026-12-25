@@ -12,6 +12,7 @@ package answer
 
 import (
 	"bytes"
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
@@ -27,9 +28,6 @@ import (
 )
 
 const (
-	// listingMost is the most bytes a find or a file answer takes, as
-	// tool's ceiling for one.
-	listingMost = 1200
 	// quoteLeast is the least of a quoted snippet that is left.
 	quoteLeast = 20
 	// more marks a snippet that was cut.
@@ -53,7 +51,12 @@ func (a Answerer) Answer(
 	}
 	from := tool.Karl{Recall: karl, Store: karl, Zone: a.Zone,
 		Person: a.Person}
-	return behind(asked, tool.Answer(ctx, from, asked), as), nil
+	text := tool.Answer(ctx, from, asked)
+	// What was said before karl last had everything, it has.
+	if as.Cause == serve.Waiting && asked.Before(as.Current, a.Zone) {
+		return text, nil
+	}
+	return behind(asked, text, lag(as, a.Zone)), nil
 }
 
 // fields are the names a request may use, as tool declares them.
@@ -96,16 +99,20 @@ func Read(request []byte) (tool.Request, error) {
 
 // lag is the line for what holds karl back, or empty when that does not
 // bear on an answer.
-func lag(as serve.Currency) string {
+func lag(as serve.Currency, zone *time.Location) string {
 	switch as.Cause {
 	case serve.Loading:
 		return "karl is still loading; this may be incomplete"
 	case serve.Waiting:
-		if as.Waiting == 1 {
-			return "karl is behind: 1 source waits to be read"
+		// These are the conversations going on now, as a rule.
+		const upTo = "karl has read all up to %s; %s"
+		newer := "1 session has newer lines"
+		if as.Waiting != 1 {
+			newer = fmt.Sprintf("%d sessions have newer lines",
+				as.Waiting)
 		}
-		const many = "karl is behind: %d sources wait to be read"
-		return fmt.Sprintf(many, as.Waiting)
+		at := as.Current.In(cmp.Or(zone, time.UTC))
+		return fmt.Sprintf(upTo, at.Format("2006-01-02 15:04"), newer)
 	case serve.Disk:
 		return "karl is behind: the disk is nearly full"
 	case serve.Index:
@@ -116,13 +123,12 @@ func lag(as serve.Currency) string {
 
 // behind puts the line on an answer, when there is one to put. A pull that
 // gave events has what was asked for, however far behind karl is.
-func behind(asked tool.Request, text string, as serve.Currency) string {
-	line := lag(as)
+func behind(asked tool.Request, text, line string) string {
 	pulled := asked.Pull != "" && strings.Contains(text, "\n")
 	if line == "" || pulled {
 		return text
 	}
-	cut, fits := trim(text, listingMost-len("\n")-len(line))
+	cut, fits := trim(text, asked.Most()-len("\n")-len(line))
 	if !fits {
 		return text
 	}

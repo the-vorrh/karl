@@ -4,12 +4,15 @@ package main
 
 import (
 	"errors"
+	"log/slog"
 	"strings"
 	"testing"
 	"testing/fstest"
+	"time"
 
 	"github.com/janearc/karl/internal/client"
 	"github.com/janearc/karl/internal/client/clientmock"
+	"github.com/janearc/karl/journal"
 	"github.com/janearc/karl/measure"
 	"github.com/janearc/karl/serve"
 	"github.com/janearc/puzzlemouth/pzm"
@@ -233,5 +236,46 @@ func TestMCPWithNoFolder(t *testing.T) {
 	v.dialling("/k", nil)("h")
 	if asked != "/k h" {
 		t.Errorf("dialled %q", asked)
+	}
+}
+
+// TestTheJournalIsRead reads a journal with two askers, for all and for one.
+//
+//	tests: verbs.journal
+//	behaviour: shows the last questions, or one asker's, with no karl running
+//	ft:id=karl.cmd.verbs.journal
+//	ft:role=correctness
+//	ft:inputs=inline
+//	ft:constraints=temp-files
+//	ft:objective=none
+//	ft:no-antitest=covered-in-table
+//	added: 2026-12-24
+func TestTheJournalIsRead(t *testing.T) {
+	t.Parallel()
+	dir := t.TempDir()
+	log := slog.New(journal.Open(dir, time.Now).Handler())
+	for _, home := range []string{"/homes/ada", "/homes/bo"} {
+		log.Info(journal.Asked, journal.From, home,
+			journal.Answer, "told "+home+"\nmore for "+home)
+	}
+	for line, parts := range map[string][2]string{
+		"journal":                    {"told /homes/ada", "more for"},
+		"journal --of bo":            {"told /homes/bo", "ada"},
+		"journal --answers":          {"more for /homes/ada", "refused"},
+		"journal --limit 1 --of ada": {"told /homes/ada", "bo"},
+	} {
+		got := against(t, dir, func(*clientmock.MockKarl) {},
+			pzmtest.NewFixture(append(strings.Fields(line),
+				"--dir", dir)...))
+		if got.Code() != 0 || !strings.Contains(got.Output(), parts[0]) ||
+			strings.Contains(got.Output(), parts[1]) {
+			t.Errorf("%s: %d %q %q", line, got.Code(), got.Output(),
+				got.Errors())
+		}
+	}
+	bad := against(t, dir, func(*clientmock.MockKarl) {},
+		pzmtest.NewFixture("journal", "--limit", "x", "--dir", dir))
+	if bad.Code() != 1 {
+		t.Errorf("a limit of x gave %d", bad.Code())
 	}
 }

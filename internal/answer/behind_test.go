@@ -7,7 +7,6 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"github.com/janearc/karl/serve"
 	"github.com/janearc/karl/tool"
 )
 
@@ -25,7 +24,7 @@ import (
 //	added: 2026-12-23
 func TestNoRoomThatCanBeMade(t *testing.T) {
 	t.Parallel()
-	as := serve.Currency{Cause: serve.Loading}
+	const as = "karl is still loading; this may be incomplete"
 	full := strings.Repeat("x", 1190)
 	if got := behind(tool.Request{}, full, as); got != full {
 		t.Errorf("a listing with no quoted words became %d bytes", len(got))
@@ -34,7 +33,7 @@ func TestNoRoomThatCanBeMade(t *testing.T) {
 		quoted := strings.Repeat("x", extra) + "«" +
 			strings.Repeat("é", 590) + "»"
 		got := behind(tool.Request{}, quoted, as)
-		if len(got) > listingMost || !utf8.ValidString(got) ||
+		if len(got) > (tool.Request{}).Most() || !utf8.ValidString(got) ||
 			!strings.Contains(got, more+"»\nkarl is still") {
 			t.Errorf("%d bytes: %q", len(got), got[:40])
 		}
