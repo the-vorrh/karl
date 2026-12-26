@@ -1,4 +1,4 @@
-written by `game signature` and committed. taken at 74b664d.
+written by `game signature` and committed. taken at 245d7ca.
 
 # signature
 
@@ -6,7 +6,7 @@ written by `game signature` and committed. taken at 74b664d.
 
 | directory | go | test | ratio | other | files |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| . | 0 | 0 | - | 729 | 6 |
+| . | 0 | 0 | - | 744 | 6 |
 | .game5 | 0 | 0 | - | 2 | 1 |
 | .game5/excludes | 0 | 0 | - | 2 | 1 |
 | .game5/lint | 0 | 0 | - | 2 | 1 |
@@ -17,8 +17,8 @@ written by `game signature` and committed. taken at 74b664d.
 | cmd/karl | 1492 | 2566 | 1.7 | 0 | 23 |
 | collect | 653 | 1882 | 2.9 | 0 | 13 |
 | collect/collectmock | 190 | 0 | 0.0 | 0 | 1 |
-| contrib | 0 | 0 | - | 82 | 1 |
-| docs | 0 | 0 | - | 1239 | 6 |
+| contrib | 0 | 0 | - | 118 | 2 |
+| docs | 0 | 0 | - | 1331 | 7 |
 | docs/assets | 0 | 0 | - | 0 | 4 |
 | docs/demo | 0 | 0 | - | 392 | 13 |
 | export | 1241 | 1182 | 1.0 | 0 | 14 |
@@ -44,7 +44,7 @@ written by `game signature` and committed. taken at 74b664d.
 | search/segment | 1452 | 1526 | 1.1 | 0 | 17 |
 | sentinel | 300 | 249 | 0.8 | 0 | 2 |
 | sentinel/sentinelmock | 70 | 0 | 0.0 | 0 | 1 |
-| serve | 2507 | 3311 | 1.3 | 0 | 33 |
+| serve | 2539 | 3355 | 1.3 | 0 | 33 |
 | serve/servemock | 429 | 0 | 0.0 | 0 | 1 |
 | sessions | 2992 | 4778 | 1.6 | 0 | 45 |
 | skill | 0 | 0 | - | 5 | 1 |
@@ -63,16 +63,16 @@ written by `game signature` and committed. taken at 74b664d.
 | trial/harness/harnessmock | 70 | 0 | 0.0 | 0 | 1 |
 | wake | 334 | 227 | 0.7 | 0 | 4 |
 | wake/wakemock | 79 | 0 | 0.0 | 0 | 1 |
-| total | 39125 | 50890 | 1.3 | 2514 | 521 |
+| total | 39157 | 50934 | 1.3 | 2657 | 523 |
 
 ## by language
 
 | language | files | lines |
 | --- | ---: | ---: |
-| go | 254 | 39125 |
-| go test | 228 | 50890 |
-| markdown | 13 | 1839 |
-| shell | 6 | 284 |
+| go | 254 | 39157 |
+| go test | 228 | 50934 |
+| markdown | 14 | 1952 |
+| shell | 7 | 314 |
 | json | 2 | 11 |
 | game | 5 | 11 |
 | other | 13 | 369 |
@@ -91,6 +91,6 @@ more             2  ##
 
 ## totals
 
-lines     go 39125, go test 50890, everything 92529
-files     521
+lines     go 39157, go test 50934, everything 92748
+files     523
 packages  43

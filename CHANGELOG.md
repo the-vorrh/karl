@@ -1,5 +1,14 @@
 # changelog
 
+## v0.0.3
+
+- [a Postgres for karl](docs/postgres.md) says how to set one up, from nothing:
+  with homebrew, or one of karl's own that is not on the network. the readme
+  used to say only that you need one
+- `contrib/up.sh` starts karl's Postgres and then karl, whichever is down
+- when Postgres is up but has no database for karl, or won't let it in, karl
+  says so. it used to say to start Postgres
+
 ## v0.0.2
 
 - messages that vulture v0.2.0 took for copies are no longer lost: after a

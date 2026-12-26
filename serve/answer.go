@@ -212,13 +212,13 @@ func (s *Server) work(ctx context.Context, request []byte) (Reply, int) {
 	// read.
 	if !s.answers(ctx, parts) {
 
-		return s.refusal(away, advice["database"])
+		return s.refusal(away, s.unanswered())
 	}
 	as := s.currency()
 	answer, err := s.config.Answerer.Answer(ctx, parts.Karl, request, as)
 	switch {
 	case err != nil && !s.answers(ctx, parts):
-		return s.refusal(away, advice["database"])
+		return s.refusal(away, s.unanswered())
 	case err != nil:
 		return s.refusal(http.StatusInternalServerError, err.Error())
 	case len(answer) > MaxAnswer:
@@ -227,6 +227,14 @@ func (s *Server) work(ctx context.Context, request []byte) (Reply, int) {
 
 	}
 	return Reply{Answer: s.concerns(answer), As: as}, http.StatusOK
+}
+
+// unanswered is what to do about a database that did not answer, from what
+// it last said.
+func (s *Server) unanswered() string {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return advised("database", s.state.trouble["database"])
 }
 
 // answers asks the database whether it is there, and notes what it says.

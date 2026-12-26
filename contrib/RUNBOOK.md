@@ -22,11 +22,16 @@ know. those are to be looked at, and do not mean that karl is down.
 
 ## start
 
-nothing starts karl after a reboot unless you arrange it. start Postgres, then
-karl:
+nothing starts karl after a reboot unless you arrange it. a Postgres from
+`brew services` is up by itself, so there it is only karl:
 
-    <how you start postgres>
     karl start
+
+with a Postgres of karl's own, [up.sh](up.sh) starts both, or whichever is down:
+
+    <path>/up.sh <folder of the postgres>
+
+[a Postgres for karl](../docs/postgres.md) has both ways.
 
 ## restart
 
@@ -66,6 +71,7 @@ down is not in it. karl never deletes these files, and you can.
 | --- | --- |
 | `karl is not running` | start it |
 | `the database is not answering` | start Postgres; karl carries on by itself |
+| `Postgres is up, but …` | [did it work](../docs/postgres.md), in that page |
 | `the disk is nearly full` | make room; `min-free-gb` is the limit |
 | `karl is still loading` | wait, and watch `karl state` |
 | anything else | `karl journal`, then Postgres's own log |

@@ -2,6 +2,7 @@ package serve
 
 import (
 	"cmp"
+	"errors"
 	"fmt"
 	"slices"
 	"time"
@@ -97,6 +98,28 @@ var advice = map[string]string{
 		"until there is room",
 }
 
+// setup says what to do about a database that did answer, and would not have
+// karl, by the code it gave. To be told to start Postgres then would be
+// to look in the wrong place.
+var setup = map[string]string{
+	"3D000": "Postgres is up, but it has no database of that name; make " +
+		"one with createdb, and karl will carry on by itself",
+	"28000": "Postgres is up, but does not let this user in; look at " +
+		"database in karl's config",
+	"28P01": "Postgres is up, but the password in karl's config is not " +
+		"the right one",
+}
+
+// advised is what to do about a trouble, by what is wrong and how it was
+// said.
+func advised(of string, err error) string {
+	var said interface{ SQLState() string }
+	if of == "database" && errors.As(err, &said) {
+		return cmp.Or(setup[said.SQLState()], advice[of])
+	}
+	return advice[of]
+}
+
 // Status says what karl is doing. It may be called at any time.
 func (s *Server) Status() Status {
 	free, _ := s.free()
@@ -136,7 +159,7 @@ func (s *Server) free() (uint64, error) {
 func (st *state) troubles() []string {
 	var all []string
 	for of, err := range st.trouble {
-		all = append(all, fmt.Sprintf("%s: %v", advice[of], err))
+		all = append(all, fmt.Sprintf("%s: %v", advised(of, err), err))
 	}
 	slices.Sort(all)
 	return all
@@ -160,7 +183,8 @@ func (st *state) currency(failed int) Currency {
 	c := Currency{Current: st.current, Waiting: st.waiting, Failed: failed}
 	switch {
 	case st.trouble["database"] != nil:
-		c.Cause, c.Why = Database, advice["database"]
+		c.Cause = Database
+		c.Why = advised("database", st.trouble["database"])
 	case st.trouble["disk"] != nil:
 		c.Cause, c.Why = Disk, advice["disk"]
 	case st.current.IsZero():

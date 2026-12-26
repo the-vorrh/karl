@@ -175,13 +175,19 @@ you need:
 
 - macos (karl also compiles for linux, but not for windows).
 - Go 1.27.3 or later.
-- Postgres, with an empty database for karl, which makes its own tables. it
-  is developed on Postgres 18.
+- Postgres. karl makes its own tables in an empty database. if you have none,
+  [a Postgres for karl](docs/postgres.md) sets one up, on a Mac in three
+  commands.
 
 from a clone of this repository:
 
     go install ./cmd/karl
-    createdb karl
+
+and a database for it, here with homebrew:
+
+    brew install postgresql@18
+    brew services start postgresql@18
+    "$(brew --prefix postgresql@18)/bin/createdb" karl
 
 then write `~/.config/karl/config`:
 
@@ -336,9 +342,9 @@ windows.
 
 ## more
 
-[how it is built](docs/building.md), [what is read and left
-out](docs/reading.md), [the store](docs/store.md), [backup and
-restore](docs/backup.md), [export](docs/export.md),
+[a Postgres for karl](docs/postgres.md), [how it is built](docs/building.md),
+[what is read and left out](docs/reading.md), [the store](docs/store.md),
+[backup and restore](docs/backup.md), [export](docs/export.md),
 [measuring](docs/measuring.md), [changelog](CHANGELOG.md).
 
 ![small. practical. miracles.](docs/assets/closing.png)

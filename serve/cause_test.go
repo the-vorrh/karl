@@ -4,6 +4,8 @@ package serve
 
 import (
 	"errors"
+	"fmt"
+	"strings"
 	"testing"
 	"time"
 )
@@ -45,5 +47,47 @@ func TestTheFirstCauseIsSaid(t *testing.T) {
 	}
 	if got := st.currency(0); got.Behind || got.Cause != "" || got.Why != "" {
 		t.Errorf("up to date it said %+v", got)
+	}
+}
+
+// refused is a database that answered, and would not have karl.
+type refused string
+
+// Error is how it said so.
+func (r refused) Error() string { return "refused with " + string(r) }
+
+// SQLState is the code it gave, as Postgres's errors have one.
+func (r refused) SQLState() string { return string(r) }
+
+// TestADatabaseThatIsUpIsNotSaidToBeDown gives karl a database that is there
+// and will not have it, and one that is not there.
+//
+//	tests: advised, state.currency
+//	behaviour: says to start Postgres only when it did not answer, and otherwise what is wrong in it
+//	ft:id=karl.serve.status.setup
+//	ft:role=correctness
+//	ft:inputs=inline
+//	ft:constraints=deterministic
+//	ft:objective=none
+//	ft:no-antitest=covered-in-table
+//	added: 2026-12-25
+func TestADatabaseThatIsUpIsNotSaidToBeDown(t *testing.T) {
+	t.Parallel()
+	for _, c := range []struct {
+		err  error
+		want string
+	}{
+		{errors.New("no such file"), "start Postgres"},
+		{refused("57P03"), "start Postgres"},
+		{fmt.Errorf("schema: %w", refused("3D000")), "createdb"},
+		{refused("28000"), "does not let this user in"},
+		{refused("28P01"), "password"},
+	} {
+		st := state{trouble: map[string]error{"database": c.err}}
+		why, all := st.currency(0).Why, st.troubles()
+		if !strings.Contains(why, c.want) ||
+			!strings.HasPrefix(all[0], why) {
+			t.Errorf("%v: said %q and %q", c.err, why, all)
+		}
 	}
 }
