@@ -6,8 +6,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/janearc/karl/internal/pgtest"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/internal/pgtest"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // TestWhatASessionHoldsIsItsOwn counts for one session the events it

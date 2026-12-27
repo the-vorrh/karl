@@ -9,7 +9,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/janearc/karl/collect"
+	"github.com/the-vorrh/karl/collect"
 )
 
 // Came is what a look brought in, and what is wrong.

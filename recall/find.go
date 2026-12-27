@@ -6,9 +6,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/janearc/karl/measure"
-	"github.com/janearc/karl/store"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/measure"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // snippetBytes is the longest snippet Find makes.

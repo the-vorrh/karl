@@ -9,7 +9,7 @@ import (
 	"fmt"
 
 	"github.com/jackc/pgx/v5"
-	"github.com/janearc/karl/measure"
+	"github.com/the-vorrh/karl/measure"
 )
 
 // Standing is a session as its row has it now.

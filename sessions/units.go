@@ -7,7 +7,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/janearc/vulture"
+	"github.com/the-vorrh/vulture"
 	// The driver vulture reads databases with.
 	_ "modernc.org/sqlite"
 )

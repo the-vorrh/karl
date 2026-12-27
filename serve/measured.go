@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/janearc/karl/measure"
+	"github.com/the-vorrh/karl/measure"
 )
 
 // Book is what has been measured, as measure.DB keeps it.

@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/journal"
-	"github.com/janearc/karl/serve"
+	"github.com/the-vorrh/karl/journal"
+	"github.com/the-vorrh/karl/serve"
 )
 
 // written are the lines of the journal in a rig's folder.

@@ -10,7 +10,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/janearc/karl/generate"
+	"github.com/the-vorrh/karl/generate"
 )
 
 // citeHex is how much of a ref a cite has.

@@ -16,12 +16,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/internal/pgtest"
-	"github.com/janearc/karl/serve"
-	"github.com/janearc/karl/serve/servemock"
-	"github.com/janearc/karl/stream"
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
-	"github.com/janearc/vulture/cite"
+	"github.com/the-vorrh/karl/internal/pgtest"
+	"github.com/the-vorrh/karl/serve"
+	"github.com/the-vorrh/karl/serve/servemock"
+	"github.com/the-vorrh/karl/stream"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
+	"github.com/the-vorrh/vulture/cite"
 	"go.uber.org/mock/gomock"
 )
 
@@ -254,9 +254,9 @@ func TestDatabaseLostWhileAnswering(t *testing.T) {
 	r := newRig(t)
 	r.answerer.EXPECT().Answer(gomock.Any(), gomock.Any(), gomock.Any(),
 		gomock.Any()).DoAndReturn(func(context.Context, serve.Karl,
-		[]byte, serve.Currency) (string, error) {
+		[]byte, serve.Currency) (serve.Given, error) {
 		r.down = errMade
-		return "", errors.New("a query failed")
+		return text(""), errors.New("a query failed")
 	})
 	r.start()
 	r.rest()
@@ -287,12 +287,12 @@ func TestOneTooManyWaits(t *testing.T) {
 	r.answerer.EXPECT().Answer(gomock.Any(), gomock.Any(), gomock.Any(),
 		gomock.Any()).AnyTimes().DoAndReturn(
 		func(context.Context, serve.Karl, []byte, serve.Currency) (
-			string, error) {
+			serve.Given, error) {
 			if worked.Add(1) <= serve.Busiest {
 				working.Done()
 			}
 			<-release
-			return "done", nil
+			return text("done"), nil
 		})
 	r.start()
 	r.rest()

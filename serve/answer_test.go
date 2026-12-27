@@ -10,9 +10,9 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/janearc/karl/lines"
-	"github.com/janearc/karl/serve"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/lines"
+	"github.com/the-vorrh/karl/serve"
+	"github.com/the-vorrh/karl/stream"
 	"go.uber.org/mock/gomock"
 )
 
@@ -33,7 +33,7 @@ func TestAsk(t *testing.T) {
 	r := newRig(t)
 	const request = `{"find":  "a made up thing"}`
 	r.answerer.EXPECT().Answer(gomock.Any(), gomock.Not(gomock.Nil()),
-		[]byte(request), gomock.Any()).Return("here", nil)
+		[]byte(request), gomock.Any()).Return(text("here"), nil)
 	r.start()
 	r.rest()
 	if got := r.ask(request); got.Answer != "here" || got.Reason != "" ||
@@ -162,11 +162,13 @@ func TestRefused(t *testing.T) {
 	t.Parallel()
 	r := newRig(t)
 	r.answerer.EXPECT().Answer(gomock.Any(), gomock.Any(), []byte(`"big"`),
-		gomock.Any()).Return(strings.Repeat("a", serve.MaxAnswer+1), nil)
+		gomock.Any()).Return(
+		text(strings.Repeat("a", serve.MaxAnswer+1)), nil)
 	r.answerer.EXPECT().Answer(gomock.Any(), gomock.Any(), []byte(`"bad"`),
-		gomock.Any()).Return("", errors.New("made up complaint"))
+		gomock.Any()).Return(text(""), errors.New("made up complaint"))
 	r.answerer.EXPECT().Answer(gomock.Any(), gomock.Any(), []byte(`"max"`),
-		gomock.Any()).Return(strings.Repeat("<", serve.MaxAnswer), nil)
+		gomock.Any()).Return(
+		text(strings.Repeat("<", serve.MaxAnswer)), nil)
 	r.start()
 	r.rest()
 	long := `"` + strings.Repeat("a", serve.MaxRequest) + `"`
@@ -201,11 +203,11 @@ func TestClientGoesAway(t *testing.T) {
 	asked, ended := make(chan struct{}), make(chan struct{})
 	r.answerer.EXPECT().Answer(gomock.Any(), gomock.Any(), gomock.Any(),
 		gomock.Any()).DoAndReturn(func(ctx context.Context,
-		_ serve.Karl, _ []byte, _ serve.Currency) (string, error) {
+		_ serve.Karl, _ []byte, _ serve.Currency) (serve.Given, error) {
 		close(asked)
 		<-ctx.Done()
 		close(ended)
-		return "", ctx.Err()
+		return text(""), ctx.Err()
 	})
 	r.start()
 	r.rest()
@@ -235,10 +237,10 @@ func TestManyAtOnce(t *testing.T) {
 	all.Add(3)
 	r.answerer.EXPECT().Answer(gomock.Any(), gomock.Any(), gomock.Any(),
 		gomock.Any()).Times(3).DoAndReturn(func(context.Context,
-		serve.Karl, []byte, serve.Currency) (string, error) {
+		serve.Karl, []byte, serve.Currency) (serve.Given, error) {
 		all.Done()
 		all.Wait()
-		return "together", nil
+		return text("together"), nil
 	})
 	r.start()
 	r.rest()

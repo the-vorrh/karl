@@ -7,8 +7,8 @@ import (
 	"math/rand/v2"
 	"slices"
 
-	"github.com/janearc/karl/stream"
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
+	"github.com/the-vorrh/karl/stream"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 )
 
 // version goes up when the same Plan would make a different stream, so

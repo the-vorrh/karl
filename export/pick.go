@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/janearc/karl/store"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // Pick says which sessions are written.

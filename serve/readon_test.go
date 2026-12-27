@@ -12,8 +12,8 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5"
-	"github.com/janearc/karl/serve"
-	"github.com/janearc/karl/sessions"
+	"github.com/the-vorrh/karl/serve"
+	"github.com/the-vorrh/karl/sessions"
 )
 
 // longTurns are numbered typed turns of two kilobytes each.

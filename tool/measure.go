@@ -6,7 +6,7 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/janearc/karl/measure"
+	"github.com/the-vorrh/karl/measure"
 )
 
 // move names what a request asks for, as it is timed.

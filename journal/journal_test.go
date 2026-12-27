@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/journal"
+	"github.com/the-vorrh/karl/journal"
 )
 
 // base is a made up time, a minute before midnight.

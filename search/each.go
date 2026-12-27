@@ -1,6 +1,6 @@
 package search
 
-import "github.com/janearc/karl/search/segment"
+import "github.com/the-vorrh/karl/search/segment"
 
 // Held.Each shows every match of a query, keeping none: what it takes does
 // not grow with how many there are.

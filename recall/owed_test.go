@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/measure"
+	"github.com/the-vorrh/karl/measure"
 )
 
 // TestAMergeOwedIsMadeAfterMemory removes much of a segment while something

@@ -9,10 +9,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/internal/meter"
-	"github.com/janearc/karl/internal/pgtest"
-	"github.com/janearc/karl/serve"
-	"github.com/janearc/puzzlemouth/daemon"
+	"github.com/the-vorrh/karl/internal/meter"
+	"github.com/the-vorrh/karl/internal/pgtest"
+	"github.com/the-vorrh/karl/serve"
+	"github.com/the-vorrh/puzzlemouth/daemon"
 )
 
 // TestMain runs the tests beside a Postgres of their own, which starts

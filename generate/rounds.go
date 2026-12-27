@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // The sentences that carry facts, and those that only look as if they do.

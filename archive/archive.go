@@ -43,7 +43,7 @@ import (
 	"slices"
 	"strconv"
 
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // fileName picks out keel's window files and captures their number.

@@ -9,7 +9,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // TestFollowGetsPastDamage passes over what cannot be read, counts it, and

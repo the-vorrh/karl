@@ -12,14 +12,14 @@ import (
 	"strings"
 	"time"
 
-	"github.com/janearc/karl/internal/client"
-	"github.com/janearc/karl/internal/shim"
-	"github.com/janearc/karl/internal/show"
-	"github.com/janearc/karl/journal"
-	"github.com/janearc/karl/serve"
-	"github.com/janearc/karl/tool"
-	"github.com/janearc/puzzlemouth/pzm"
-	"github.com/janearc/puzzlemouth/verb"
+	"github.com/the-vorrh/karl/internal/client"
+	"github.com/the-vorrh/karl/internal/shim"
+	"github.com/the-vorrh/karl/internal/show"
+	"github.com/the-vorrh/karl/journal"
+	"github.com/the-vorrh/karl/serve"
+	"github.com/the-vorrh/karl/tool"
+	"github.com/the-vorrh/puzzlemouth/pzm"
+	"github.com/the-vorrh/puzzlemouth/verb"
 )
 
 // command is how the command line says who asks.
@@ -34,6 +34,8 @@ type verbs struct {
 	errs io.Writer
 	// wakes opens it for wake.
 	wakes waker
+	// session is the one it is run in, when the harness says.
+	session string
 }
 
 // The flags the verbs share.
@@ -57,6 +59,7 @@ func (v verbs) declare(t *pzm.Tool) {
 	v.giving(t)
 	v.updating(t)
 	v.waking(t)
+	v.mailing(t)
 }
 
 // updating adds update.
@@ -196,8 +199,18 @@ func (v verbs) ask(call pzm.Call, asked tool.Request) error {
 	case reply.Reason != "":
 		return errors.New(reply.Reason)
 	}
-	_, err = fmt.Fprintln(call.Out(), reply.Answer)
-	return err
+	if _, err = fmt.Fprintln(call.Out(), reply.Answer); err != nil {
+		return err
+	}
+	if reply.Receipt == "" {
+		return nil
+	}
+	err = karl.Received(context.Background(), reply.Receipt)
+	if err != nil {
+		return fmt.Errorf("karl was not told that this came, so it "+
+			"will come again: %w", err)
+	}
+	return nil
 }
 
 // find is karl find.
@@ -352,3 +365,6 @@ type refusing struct{ why error }
 func (r refusing) Ask(context.Context, []byte) (serve.Reply, error) {
 	return serve.Reply{Reason: r.why.Error()}, nil
 }
+
+// Received has nothing to be told of, since nothing was given.
+func (refusing) Received(context.Context, string) error { return nil }

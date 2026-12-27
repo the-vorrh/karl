@@ -9,7 +9,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 )
 
 // ellipsis marks where a snippet was cut.

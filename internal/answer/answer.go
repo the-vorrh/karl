@@ -23,8 +23,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/janearc/karl/serve"
-	"github.com/janearc/karl/tool"
+	"github.com/the-vorrh/karl/serve"
+	"github.com/the-vorrh/karl/tool"
 )
 
 const (
@@ -39,24 +39,34 @@ const (
 type Answerer struct {
 	Zone   *time.Location
 	Person string
+	// Desk keeps two readers of one name from being given the same mail.
+	Desk *tool.Desk
 }
 
 // Answer reads a request and answers it, or says why it is refused.
 func (a Answerer) Answer(
 	ctx context.Context, karl serve.Karl, request []byte, as serve.Currency,
-) (string, error) {
+) (serve.Given, error) {
 	asked, err := Read(request)
 	if err != nil {
-		return "", err
+		return serve.Given{}, err
 	}
 	from := tool.Karl{Recall: karl, Store: karl, Zone: a.Zone,
-		Person: a.Person}
-	text := tool.Answer(ctx, from, asked)
+		Person: a.Person, Desk: a.Desk}
+	text, receipt := tool.Give(ctx, from, asked)
 	// What was said before karl last had everything, it has.
 	if as.Cause == serve.Waiting && asked.Before(as.Current, a.Zone) {
-		return text, nil
+		return serve.Given{Text: text, Receipt: receipt}, nil
 	}
-	return behind(asked, text, lag(as, a.Zone)), nil
+	text = behind(asked, text, lag(as, a.Zone))
+	return serve.Given{Text: text, Receipt: receipt}, nil
+}
+
+// Received counts what came with a receipt as given.
+func (a Answerer) Received(
+	ctx context.Context, karl serve.Karl, receipt string,
+) error {
+	return tool.Received(ctx, tool.Karl{Store: karl, Desk: a.Desk}, receipt)
 }
 
 // fields are the names a request may use, as tool declares them.

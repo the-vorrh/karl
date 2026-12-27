@@ -8,8 +8,8 @@ import (
 	"fmt"
 
 	"github.com/jackc/pgx/v5"
-	"github.com/janearc/karl/measure"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/measure"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // held counts what is kept. Rows are Postgres's running count of those

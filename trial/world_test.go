@@ -17,12 +17,12 @@ import (
 	"testing"
 	"unicode"
 
-	"github.com/janearc/karl/collect"
-	"github.com/janearc/karl/generate"
-	"github.com/janearc/karl/internal/pgtest"
-	"github.com/janearc/karl/recall"
-	"github.com/janearc/karl/store"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/collect"
+	"github.com/the-vorrh/karl/generate"
+	"github.com/the-vorrh/karl/internal/pgtest"
+	"github.com/the-vorrh/karl/recall"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // TestMain runs the tests beside a Postgres of their own, and clears away

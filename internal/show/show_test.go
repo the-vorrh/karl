@@ -9,9 +9,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/janearc/karl/internal/show"
-	"github.com/janearc/karl/measure"
-	"github.com/janearc/karl/serve"
+	"github.com/the-vorrh/karl/internal/show"
+	"github.com/the-vorrh/karl/measure"
+	"github.com/the-vorrh/karl/serve"
 )
 
 // base is a made up time.

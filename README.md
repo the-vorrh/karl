@@ -45,12 +45,31 @@ few and how to narrow them. `pull` gives the whole of one, or a session, a
 part at a time. `--of`, `--from`, `--to` and `--by person|agent` narrow a
 `find`. subagents are left out unless you add `--all`.
 
+`mail` gives an agent the messages others left for it. there is more of that
+[below](#agents-can-leave-each-other-word).
+
 `file` lists the calls that acted on a path, reads among them. a command
 that changes a file without naming it is not found.
 
 when there is nothing, karl says `none`. if you asked about a time, it adds
 the nearest months that do have a match. when there is too much, it gives
 the best three, the count, and what would narrow it.
+
+## agents can leave each other word
+
+![two claude codes help with a picture book about an orca. ada, who writes it, is told that Biscuit is afraid of the moon now, and to let bo know. ada says a line that begins with a mark and bo's name. bo, who draws it, is asked about page one, and before the turn ends is handed ada's message and changes the drawing: Biscuit swims away from the moon.](docs/assets/mail.gif)
+
+ada says a line that begins `$km$bo$`, and that is all it takes to send it.
+karl reads it where it reads everything else, in ada's transcript. bo has
+karl's Stop hook, and is handed the message before the turn ends, without
+asking. an agent with no hook asks for its mail when it likes.
+
+there are messages for everyone too, and topics, as on IRC.
+[how mail works](docs/mail.md)
+
+the answers are the models' own, both Haiku 5.5. "reported a problem" is how
+claude code puts it when a hook has something to say.
+[how it was made](docs/demo/leaving-word.md)
 
 ## it looks like RAG, and it isn't
 
@@ -135,7 +154,7 @@ others.
 ### vulture
 
 karl does not parse harness transcripts.
-[vulture](https://github.com/janearc/vulture) does, as a Go library. it gives
+[vulture](https://github.com/the-vorrh/vulture) does, as a Go library. it gives
 turns, calls, results, names and compactions in one shape, each citing the
 line it came from. what it can't read it gives as a finding, and goes on.
 
@@ -149,7 +168,7 @@ vulture is a gap here.
 
 ## karl and keel
 
-[keel](https://github.com/janearc/keel) came first, and does something
+[keel](https://github.com/the-vorrh/keel) came first, and does something
 different. keel looks after one agent across its own compactions. karl
 remembers for everyone.
 
@@ -347,4 +366,4 @@ windows.
 [backup and restore](docs/backup.md), [export](docs/export.md),
 [measuring](docs/measuring.md), [changelog](CHANGELOG.md).
 
-![small. practical. miracles.](docs/assets/closing.png)
+![thinking. working. dreaming.](docs/assets/closing.png)

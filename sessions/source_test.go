@@ -9,14 +9,14 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/janearc/karl/stream"
-	"github.com/janearc/vulture"
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
-	google "github.com/janearc/vulture/gemini"
-	"github.com/janearc/vulture/generate"
-	"github.com/janearc/vulture/generate/database"
-	wrote "github.com/janearc/vulture/generate/gemini"
 	"github.com/klauspost/compress/zstd"
+	"github.com/the-vorrh/karl/stream"
+	"github.com/the-vorrh/vulture"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
+	google "github.com/the-vorrh/vulture/gemini"
+	"github.com/the-vorrh/vulture/generate"
+	"github.com/the-vorrh/vulture/generate/database"
+	wrote "github.com/the-vorrh/vulture/generate/gemini"
 )
 
 // TestBreakingOutStops leaves the loop after one item.

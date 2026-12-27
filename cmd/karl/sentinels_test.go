@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/janearc/karl/serve"
-	"github.com/janearc/vulture/generate"
+	"github.com/the-vorrh/karl/serve"
+	"github.com/the-vorrh/vulture/generate"
 )
 
 // looked waits until karl has been through everything and its sentinels

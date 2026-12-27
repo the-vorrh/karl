@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/janearc/vulture"
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
+	"github.com/the-vorrh/vulture"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 )
 
 // The platforms whose records are lines of a file, and Gemini, whose

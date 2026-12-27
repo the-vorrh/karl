@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/internal/pgtest"
+	"github.com/the-vorrh/karl/internal/pgtest"
 )
 
 // TestMiddlesAndSlowEndsAreTheRightOnes reads the middle of four times and

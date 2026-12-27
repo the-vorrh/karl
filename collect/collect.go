@@ -23,8 +23,8 @@ import (
 	"fmt"
 	"iter"
 
-	"github.com/janearc/karl/measure"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/measure"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // Store is what collect needs of a store, which *store.Store has. Put and

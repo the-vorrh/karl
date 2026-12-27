@@ -10,8 +10,8 @@ import (
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgtype"
-	"github.com/janearc/karl/measure"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/measure"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // found is what a tally needs of one event.

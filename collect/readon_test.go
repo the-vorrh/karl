@@ -7,8 +7,8 @@ import (
 	"iter"
 	"testing"
 
-	"github.com/janearc/karl/collect/collectmock"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/collect/collectmock"
+	"github.com/the-vorrh/karl/stream"
 	"go.uber.org/mock/gomock"
 )
 

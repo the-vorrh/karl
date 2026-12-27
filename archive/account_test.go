@@ -5,7 +5,7 @@ package archive
 import (
 	"testing"
 
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // TestEveryMessageHeaderIsAccountedFor counts the messages two copies of a

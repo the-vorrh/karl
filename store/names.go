@@ -12,8 +12,8 @@ import (
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgtype"
-	"github.com/janearc/karl/measure"
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
+	"github.com/the-vorrh/karl/measure"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 )
 
 // insertNames keeps each name event of a session at the position the

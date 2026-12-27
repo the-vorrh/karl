@@ -4,9 +4,9 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/janearc/karl/measure"
-	"github.com/janearc/karl/store"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/measure"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // perMoment is how many events are read for each moment asked for, since a

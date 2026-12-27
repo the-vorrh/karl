@@ -6,7 +6,7 @@ import (
 	"math"
 	"slices"
 
-	"github.com/janearc/karl/store"
+	"github.com/the-vorrh/karl/store"
 )
 
 // What the manifest keeps beside the names of the segments: how far the

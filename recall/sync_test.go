@@ -10,9 +10,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/janearc/karl/internal/pgtest"
-	"github.com/janearc/karl/store"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/internal/pgtest"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // meanwhile is an index whose reads of who holds what have things written

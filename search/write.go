@@ -7,7 +7,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/janearc/karl/search/segment"
+	"github.com/the-vorrh/karl/search/segment"
 )
 
 // errOrder says documents were added out of the order of their ids, which

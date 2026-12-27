@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/measure"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/measure"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // kept gathers every story: its stages, its counts and its notes.

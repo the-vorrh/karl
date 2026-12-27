@@ -1,81 +1,83 @@
 fingerprint 2
-commit 6c7f5297cf02f12920e96c9f6fdd98fdaf1d1ffd
-tree 5e732d3b3bc01f07cdc8f17613835c129aea6147
+commit 95265a440ea90c6dd04f2b78da599365a2f6e8f5
+tree da5fadd8f4245f1f085d4cd7371a0d67a87270d7
 dirty false
 package archive code 855 tests 1295 statements 313 covered 313 coverage 100.0 declared 33 packages-passed 1
 package backup code 683 tests 1091 statements 218 covered 212 coverage 97.2 declared 12 packages-passed 1
-package cmd/karl code 1492 tests 2566 statements 492 covered 469 coverage 95.3 declared 31 packages-passed 1
+package cmd/karl code 1680 tests 2767 statements 547 covered 518 coverage 94.7 declared 34 packages-passed 1
 package collect code 653 tests 1882 statements 241 covered 234 coverage 97.1 declared 32 packages-passed 1
 package collect/collectmock code 190 tests 0 statements 0 covered 0 coverage 100.0 declared 0 packages-passed 0
 package export code 1241 tests 1182 statements 436 covered 435 coverage 99.8 declared 19 packages-passed 1
 package export/exportmock code 88 tests 0 statements 0 covered 0 coverage 100.0 declared 0 packages-passed 0
 package generate code 1461 tests 1207 statements 413 covered 413 coverage 100.0 declared 17 packages-passed 1
-package internal/answer code 175 tests 395 statements 73 covered 72 coverage 98.6 declared 10 packages-passed 1
-package internal/client code 27 tests 0 statements 0 covered 0 coverage 100.0 declared 0 packages-passed 0
-package internal/client/clientmock code 117 tests 0 statements 0 covered 0 coverage 100.0 declared 0 packages-passed 0
+package internal/answer code 185 tests 395 statements 75 covered 73 coverage 97.3 declared 10 packages-passed 1
+package internal/client code 28 tests 0 statements 0 covered 0 coverage 100.0 declared 0 packages-passed 0
+package internal/client/clientmock code 131 tests 0 statements 0 covered 0 coverage 100.0 declared 0 packages-passed 0
 package internal/footprint code 208 tests 0 statements 0 covered 0 coverage 100.0 declared 0 packages-passed 0
 package internal/meter code 238 tests 259 statements 74 covered 74 coverage 100.0 declared 5 packages-passed 1
-package internal/pgtest code 268 tests 234 statements 95 covered 46 coverage 48.4 declared 3 packages-passed 1
-package internal/shell code 357 tests 132 statements 150 covered 149 coverage 99.3 declared 3 packages-passed 1
-package internal/shim code 93 tests 169 statements 18 covered 18 coverage 100.0 declared 3 packages-passed 1
-package internal/shim/shimmock code 57 tests 0 statements 0 covered 0 coverage 100.0 declared 0 packages-passed 0
+package internal/pgtest code 300 tests 296 statements 112 covered 60 coverage 53.6 declared 4 packages-passed 1
+package internal/shell code 357 tests 132 statements 150 covered 150 coverage 100.0 declared 3 packages-passed 1
+package internal/shim code 187 tests 297 statements 49 covered 49 coverage 100.0 declared 6 packages-passed 1
+package internal/shim/shimmock code 71 tests 0 statements 0 covered 0 coverage 100.0 declared 0 packages-passed 0
 package internal/show code 506 tests 582 statements 205 covered 205 coverage 100.0 declared 15 packages-passed 1
 package journal code 224 tests 148 statements 68 covered 61 coverage 89.7 declared 3 packages-passed 1
 package lines code 459 tests 592 statements 153 covered 152 coverage 99.3 declared 10 packages-passed 1
+package mail code 131 tests 115 statements 39 covered 39 coverage 100.0 declared 3 packages-passed 1
 package measure code 1182 tests 1321 statements 400 covered 397 coverage 99.3 declared 31 packages-passed 1
-package recall code 7539 tests 10403 statements 2971 covered 2908 coverage 97.9 declared 167 packages-passed 1
+package recall code 7655 tests 10575 statements 3017 covered 2950 coverage 97.8 declared 171 packages-passed 1
 package recall/recallmock code 139 tests 0 statements 0 covered 0 coverage 100.0 declared 0 packages-passed 0
 package search code 3286 tests 3799 statements 1206 covered 1202 coverage 99.7 declared 70 packages-passed 1
 package search/segment code 1452 tests 1526 statements 560 covered 554 coverage 98.9 declared 26 packages-passed 1
 package sentinel code 300 tests 249 statements 109 covered 107 coverage 98.2 declared 5 packages-passed 1
 package sentinel/sentinelmock code 70 tests 0 statements 0 covered 0 coverage 100.0 declared 0 packages-passed 0
-package serve code 2539 tests 3355 statements 829 covered 819 coverage 98.8 declared 71 packages-passed 1
-package serve/servemock code 429 tests 0 statements 0 covered 0 coverage 100.0 declared 0 packages-passed 0
+package serve code 2633 tests 3420 statements 863 covered 847 coverage 98.1 declared 72 packages-passed 1
+package serve/servemock code 502 tests 0 statements 0 covered 0 coverage 100.0 declared 0 packages-passed 0
 package sessions code 2992 tests 4778 statements 994 covered 975 coverage 98.1 declared 81 packages-passed 1
-package store code 4672 tests 6477 statements 1607 covered 1577 coverage 98.1 declared 124 packages-passed 1
+package store code 4699 tests 6561 statements 1617 covered 1586 coverage 98.1 declared 126 packages-passed 1
 package store/internal/block code 97 tests 254 statements 25 covered 25 coverage 100.0 declared 6 packages-passed 1
 package stream code 496 tests 279 statements 73 covered 38 coverage 52.1 declared 6 packages-passed 1
 package stream/streammock code 71 tests 0 statements 0 covered 0 coverage 100.0 declared 0 packages-passed 0
-package tool code 2515 tests 2744 statements 967 covered 959 coverage 99.2 declared 54 packages-passed 1
-package tool/e2e code 0 tests 468 statements 0 covered 0 coverage 100.0 declared 3 packages-passed 1
-package tool/toolmock code 252 tests 0 statements 0 covered 0 coverage 100.0 declared 0 packages-passed 0
+package tool code 3121 tests 3411 statements 1195 covered 1176 coverage 98.4 declared 69 packages-passed 1
+package tool/e2e code 0 tests 659 statements 0 covered 0 coverage 100.0 declared 4 packages-passed 1
+package tool/toolmock code 311 tests 0 statements 0 covered 0 coverage 100.0 declared 0 packages-passed 0
 package topic code 200 tests 126 statements 58 covered 58 coverage 100.0 declared 4 packages-passed 1
 package trial code 0 tests 2229 statements 0 covered 0 coverage 100.0 declared 13 packages-passed 1
 package trial/harness code 1051 tests 965 statements 342 covered 328 coverage 95.9 declared 17 packages-passed 1
 package trial/harness/harnessmock code 70 tests 0 statements 0 covered 0 coverage 100.0 declared 0 packages-passed 0
 package wake code 334 tests 227 statements 113 covered 112 coverage 99.1 declared 4 packages-passed 1
 package wake/wakemock code 79 tests 0 statements 0 covered 0 coverage 100.0 declared 0 packages-passed 0
-total code 39157 tests 50934 statements 13203 covered 12912 coverage 97.8 declared 878 packages-passed 30 packages 43
-sha256 cdbaa84899f40d28dab73e57abfefca443ab78164ed6349fb016c3d8d7af742e
+total code 40616 tests 52619 statements 13665 covered 13343 coverage 97.6 declared 911 packages-passed 31 packages 44
+sha256 58ab0c884fb948b852dac6d5cee3fe5611bb8eb235de41570d533ede9023ad59
 
 unhashed
-timing archive (sealed)
-timing backup (sealed)
-timing cmd/karl 19.061s
-timing collect (sealed)
-timing export (sealed)
-timing generate (sealed)
-timing internal/answer 0.381s
+timing archive (cached)
+timing backup (cached)
+timing cmd/karl (cached)
+timing collect (cached)
+timing export (cached)
+timing generate (cached)
+timing internal/answer (cached)
 timing internal/meter (cached)
-timing internal/pgtest (sealed)
-timing internal/shell (sealed)
-timing internal/shim 0.409s
+timing internal/pgtest (cached)
+timing internal/shell (cached)
+timing internal/shim (cached)
 timing internal/show (cached)
-timing journal (sealed)
-timing lines (sealed)
-timing measure (sealed)
-timing recall 12.386s
-timing search (sealed)
-timing search/segment (sealed)
-timing sentinel (sealed)
-timing serve 5.841s
-timing sessions (sealed)
-timing store (sealed)
-timing store/internal/block (sealed)
-timing stream (sealed)
-timing tool (sealed)
-timing tool/e2e (sealed)
-timing topic (sealed)
-timing trial 5.233s
-timing trial/harness 0.997s
-timing wake (sealed)
+timing journal (cached)
+timing lines (cached)
+timing mail (cached)
+timing measure (cached)
+timing recall (cached)
+timing search (cached)
+timing search/segment (cached)
+timing sentinel (cached)
+timing serve 2.220s
+timing sessions (cached)
+timing store (cached)
+timing store/internal/block (cached)
+timing stream (cached)
+timing tool (cached)
+timing tool/e2e (cached)
+timing topic (cached)
+timing trial (cached)
+timing trial/harness (cached)
+timing wake (cached)

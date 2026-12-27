@@ -6,7 +6,7 @@ import (
 	"math/bits"
 	"strings"
 
-	"github.com/janearc/karl/search/segment"
+	"github.com/the-vorrh/karl/search/segment"
 )
 
 // A search walks parts: an index in memory, and segments on disk. What a

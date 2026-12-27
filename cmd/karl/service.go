@@ -9,12 +9,13 @@ import (
 	"runtime"
 	"time"
 
-	"github.com/janearc/karl/internal/answer"
-	"github.com/janearc/karl/internal/meter"
-	"github.com/janearc/karl/journal"
-	"github.com/janearc/karl/measure"
-	"github.com/janearc/karl/serve"
-	"github.com/janearc/puzzlemouth/daemon"
+	"github.com/the-vorrh/karl/internal/answer"
+	"github.com/the-vorrh/karl/internal/meter"
+	"github.com/the-vorrh/karl/journal"
+	"github.com/the-vorrh/karl/measure"
+	"github.com/the-vorrh/karl/serve"
+	"github.com/the-vorrh/karl/tool"
+	"github.com/the-vorrh/puzzlemouth/daemon"
 )
 
 // tickEvery is how often what is measured is looked at for writing.
@@ -47,7 +48,7 @@ func (s *service) start(ctx context.Context, rt daemon.Runtime) error {
 	}
 	config.Journal, config.Book = slog.New(written), s.meter
 	config.Answerer = answer.Answerer{
-		Zone: time.Local, Person: s.set.Person}
+		Zone: time.Local, Person: s.set.Person, Desk: &tool.Desk{}}
 	server, err := serve.New(config)
 	if err != nil {
 		return err

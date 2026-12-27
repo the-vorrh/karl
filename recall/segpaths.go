@@ -7,7 +7,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/janearc/karl/search/segment"
+	"github.com/the-vorrh/karl/search/segment"
 )
 
 // A segment keeps the paths its calls name in a dictionary: under the last

@@ -127,7 +127,7 @@ and last:
 - **`about`** is base64 of a `vulture.v1.Session` message.
 - **`body`** or **`data`** is a `vulture.v1.Event` message: `body` in
   protobuf's JSON form, `data` as base64 of its protobuf encoding. the
-  schema is [vulture](https://github.com/janearc/vulture)'s, and
+  schema is [vulture](https://github.com/the-vorrh/vulture)'s, and
   `protoc --decode_raw` reads the bytes without it.
 - **a cite** in an event has no session or line, since each holder has its
   own. karl gives it those of the holder of the least `sid`: the line in

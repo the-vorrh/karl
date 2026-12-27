@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/janearc/karl/internal/pgtest"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/internal/pgtest"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // TestASharedEventCountsOnceAtTheEnds tallies part of a day, which is read

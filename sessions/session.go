@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/janearc/vulture"
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
+	"github.com/the-vorrh/vulture"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 )
 
 // sessionKey names a session for good. A copy of a session, wherever it

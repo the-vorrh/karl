@@ -9,8 +9,8 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5"
-	"github.com/janearc/karl/measure"
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
+	"github.com/the-vorrh/karl/measure"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 	"google.golang.org/protobuf/proto"
 )
 

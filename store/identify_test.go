@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/janearc/karl/internal/pgtest"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/internal/pgtest"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // idOf is a made up id, its first eight characters all one letter.

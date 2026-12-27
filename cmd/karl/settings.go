@@ -13,11 +13,11 @@ import (
 	"io/fs"
 	"strings"
 
-	"github.com/janearc/karl/archive"
-	"github.com/janearc/karl/lines"
-	"github.com/janearc/karl/serve"
-	"github.com/janearc/puzzlemouth/config"
-	"github.com/janearc/puzzlemouth/pzm"
+	"github.com/the-vorrh/karl/archive"
+	"github.com/the-vorrh/karl/lines"
+	"github.com/the-vorrh/karl/serve"
+	"github.com/the-vorrh/puzzlemouth/config"
+	"github.com/the-vorrh/puzzlemouth/pzm"
 )
 
 const (

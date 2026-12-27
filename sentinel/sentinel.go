@@ -13,8 +13,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/janearc/karl/collect"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/collect"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // The marks sentinel keeps: each type a harness has been seen to write,

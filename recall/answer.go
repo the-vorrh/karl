@@ -8,11 +8,11 @@ import (
 	"runtime/debug"
 	"slices"
 
-	"github.com/janearc/karl/measure"
-	"github.com/janearc/karl/search"
-	"github.com/janearc/karl/search/segment"
-	"github.com/janearc/karl/store"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/measure"
+	"github.com/the-vorrh/karl/search"
+	"github.com/the-vorrh/karl/search/segment"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // walkers is how many questions whose matches must be walked are answered at

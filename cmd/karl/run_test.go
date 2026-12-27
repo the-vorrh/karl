@@ -6,7 +6,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/janearc/karl/internal/pgtest"
+	"github.com/the-vorrh/karl/internal/pgtest"
 )
 
 // TestRunSaysHowItWent runs command lines in a home with no config.

@@ -11,8 +11,8 @@ import (
 	"iter"
 
 	"github.com/jackc/pgx/v5"
-	"github.com/janearc/karl/measure"
-	"github.com/janearc/karl/store/internal/block"
+	"github.com/the-vorrh/karl/measure"
+	"github.com/the-vorrh/karl/store/internal/block"
 )
 
 // ErrNotEmpty says that Load was asked to fill a database that holds

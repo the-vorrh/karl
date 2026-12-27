@@ -10,11 +10,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/janearc/karl/stream"
-	"github.com/janearc/vulture"
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
-	projects "github.com/janearc/vulture/claude"
-	"github.com/janearc/vulture/generate"
+	"github.com/the-vorrh/karl/stream"
+	"github.com/the-vorrh/vulture"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
+	projects "github.com/the-vorrh/vulture/claude"
+	"github.com/the-vorrh/vulture/generate"
 	"google.golang.org/protobuf/proto"
 )
 

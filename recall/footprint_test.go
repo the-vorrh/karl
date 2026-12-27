@@ -17,11 +17,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/generate"
-	"github.com/janearc/karl/recall"
-	"github.com/janearc/karl/serve"
-	"github.com/janearc/karl/store"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/generate"
+	"github.com/the-vorrh/karl/recall"
+	"github.com/the-vorrh/karl/serve"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // footprint are the sizes of BenchmarkFootprint, in events, and pgset the

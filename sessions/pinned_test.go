@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 )
 
 // pinned are events, the platform each is keyed for, and the digest its key

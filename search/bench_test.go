@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/search/segment"
+	"github.com/the-vorrh/karl/search/segment"
 )
 
 // benchDocs is the size of the corpus searched and measured.

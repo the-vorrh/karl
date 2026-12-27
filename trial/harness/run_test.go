@@ -6,8 +6,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/janearc/karl/trial/harness"
-	"github.com/janearc/karl/trial/harness/harnessmock"
+	"github.com/the-vorrh/karl/trial/harness"
+	"github.com/the-vorrh/karl/trial/harness/harnessmock"
 	"go.uber.org/mock/gomock"
 )
 

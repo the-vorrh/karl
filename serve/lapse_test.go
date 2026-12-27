@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/sessions"
+	"github.com/the-vorrh/karl/sessions"
 )
 
 // TestAPassEndsByDroppingWhatFinishedFilesKept asks, at the end of each

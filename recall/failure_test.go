@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/janearc/karl/recall/recallmock"
-	"github.com/janearc/karl/store"
+	"github.com/the-vorrh/karl/recall/recallmock"
+	"github.com/the-vorrh/karl/store"
 	"go.uber.org/mock/gomock"
 )
 

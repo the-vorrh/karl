@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/janearc/karl/serve"
+	"github.com/the-vorrh/karl/serve"
 )
 
 // TestCameSaysWhatCame writes a look that brought sources in and failed one,

@@ -14,14 +14,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/archive"
-	"github.com/janearc/karl/collect"
-	"github.com/janearc/karl/internal/pgtest"
-	"github.com/janearc/karl/serve"
-	"github.com/janearc/karl/store"
-	"github.com/janearc/karl/stream"
-	"github.com/janearc/vulture/cite"
-	"github.com/janearc/vulture/generate"
+	"github.com/the-vorrh/karl/archive"
+	"github.com/the-vorrh/karl/collect"
+	"github.com/the-vorrh/karl/internal/pgtest"
+	"github.com/the-vorrh/karl/serve"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/karl/stream"
+	"github.com/the-vorrh/vulture/cite"
+	"github.com/the-vorrh/vulture/generate"
 	"go.uber.org/mock/gomock"
 )
 
@@ -97,8 +97,10 @@ func seeking(t *testing.T, config *serve.Config) {
 	_, answerer := configured(t, config.Dir)
 	answerer.EXPECT().Answer(gomock.Any(), gomock.Any(), gomock.Any(),
 		gomock.Any()).AnyTimes().DoAndReturn(func(ctx context.Context,
-		karl serve.Karl, _ []byte, _ serve.Currency) (string, error) {
-		return everything(ctx, karl)
+		karl serve.Karl, _ []byte, _ serve.Currency) (
+		serve.Given, error) {
+		said, err := everything(ctx, karl)
+		return text(said), err
 	})
 	config.Answerer = answerer
 }

@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
-	"github.com/janearc/vulture/generate"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
+	"github.com/the-vorrh/vulture/generate"
 )
 
 // later is a file time no generated file has.

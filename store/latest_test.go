@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/internal/pgtest"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/internal/pgtest"
+	"github.com/the-vorrh/karl/stream"
 	"pgregory.net/rapid"
 )
 

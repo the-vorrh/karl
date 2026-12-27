@@ -10,7 +10,6 @@ import (
 	"cmp"
 	"context"
 	"fmt"
-	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -82,12 +81,12 @@ func Start() (stop func()) {
 	if cluster.broken != nil {
 		return func() {}
 	}
-	end, err := reap(filepath.Join(bin, "pg_ctl"), cluster.dir)
+	end, held, err := reap(filepath.Join(bin, "pg_ctl"), cluster.dir)
 	if err == nil {
 		if reaped != nil {
 			reaped(cluster.dir)
 		}
-		err = boot(bin, cluster.dir)
+		err = boot(bin, cluster.dir, held)
 	}
 	// #nosec G304 -- the log of the server just made
 	log, _ := os.ReadFile(filepath.Join(cluster.dir, "log"))
@@ -95,27 +94,32 @@ func Start() (stop func()) {
 	return func() { end(err == nil) }
 }
 
-// reap starts the reaper, and returns what sets it to work and waits, told
-// whether all went in order. The reaper is in a session of its own, so
-// that what kills the test run and all its group leaves it.
-func reap(ctl, dir string) (func(inOrder bool), error) {
+// reap starts the reaper. It returns what sets it to work and waits, told
+// whether all went in order, and the end of the pipe it listens on, which
+// keeps it waiting for whoever else is given it. The reaper is in a session
+// of its own, so that what kills the test run and all its group leaves it.
+func reap(ctl, dir string) (func(inOrder bool), *os.File, error) {
 	// #nosec G204 G702 -- a fixed script, given the paths as arguments
 	cmd := exec.Command("/bin/sh", "-c", reaper, ctl, dir)
 	cmd.SysProcAttr = &syscall.SysProcAttr{Setsid: true}
-	in, err := cmd.StdinPipe()
-	if err == nil {
-		err = cmd.Start()
-	}
+	hears, held, err := os.Pipe()
 	if err != nil {
-		return func(bool) {}, err
+		return func(bool) {}, nil, err
+	}
+	cmd.Stdin = hears
+	err = cmd.Start()
+	_ = hears.Close()
+	if err != nil {
+		_ = held.Close()
+		return func(bool) {}, nil, err
 	}
 	return func(inOrder bool) {
 		if inOrder {
-			_, _ = io.WriteString(in, "done")
+			_, _ = held.WriteString("done")
 		}
-		_ = in.Close()
+		_ = held.Close()
 		_ = cmd.Wait()
-	}, nil
+	}, held, nil
 }
 
 // noSegment is what postgres says when it can have no shared memory.
@@ -157,31 +161,59 @@ func inUse(listed string) int {
 }
 
 // boot lays out a cluster and starts it.
-func boot(bin, dir string) error {
+func boot(bin, dir string, held *os.File) error {
 	data := filepath.Join(dir, "data")
-	err := run(filepath.Join(bin, "initdb"), "-D", data, "-U", "karl",
-		"-A", "trust", "-E", "UTF8", "--locale=C", "--no-sync")
-	if err != nil {
+	if err := layOut(filepath.Join(bin, "initdb"), dir, held); err != nil {
 		return err
 	}
 	// Nothing here has to survive, so nothing waits to be made safe.
 	options := "-F -c listen_addresses='' -c synchronous_commit=off" +
 		" -c full_page_writes=off -c wal_level=minimal" +
 		" -c max_wal_senders=0 -k " + dir
-	return run(filepath.Join(bin, "pg_ctl"), "-D", data, "-w",
+	// #nosec G204 G702 -- a postgres program in the folder the tester set
+	cmd := exec.Command(filepath.Join(bin, "pg_ctl"), "-D", data, "-w",
 		"-l", filepath.Join(dir, "log"), "-o", options, "start")
-}
-
-// run runs one postgres program, keeping what it said if it fails.
-func run(name string, args ...string) error {
-	// #nosec G204 G702 -- postgres programs in the folder the tester set
-	cmd := exec.Command(name, args...)
 	cmd.Env = append(os.Environ(), "LC_ALL=C")
 	out, err := cmd.CombinedOutput()
+	return said(cmd, err, out)
+}
+
+// layOut runs initdb. The postgres it runs holds a shared memory segment,
+// and one killed outright leaves that behind for good, where the machine
+// has 32 in all.
+//
+// So initdb is in a session of its own, which what kills the test run does
+// not reach. It writes to a file, not to a run that may be gone. And it
+// holds what the reaper listens on, so that nothing is removed until it
+// has ended.
+func layOut(initdb, dir string, held *os.File) error {
+	at := filepath.Join(dir, "initdb.log")
+	// #nosec G304 -- a file in the folder just made
+	log, err := os.Create(at)
 	if err != nil {
-		return fmt.Errorf("%s: %w: %s", filepath.Base(name), err, out)
+		return err
 	}
-	return nil
+	defer func() { _ = log.Close() }()
+	// #nosec G204 G702 -- a postgres program in the folder the tester set
+	cmd := exec.Command(initdb, "-D", filepath.Join(dir, "data"),
+		"-U", "karl", "-A", "trust", "-E", "UTF8",
+		"--locale=C", "--no-sync")
+	cmd.Env = append(os.Environ(), "LC_ALL=C")
+	cmd.SysProcAttr = &syscall.SysProcAttr{Setsid: true}
+	cmd.Stdout, cmd.Stderr = log, log
+	cmd.ExtraFiles = []*os.File{held}
+	err = cmd.Run()
+	// #nosec G304 -- the file just written
+	out, _ := os.ReadFile(at)
+	return said(cmd, err, out)
+}
+
+// said is a program's failure with what the program said, or nil.
+func said(cmd *exec.Cmd, err error, out []byte) error {
+	if err == nil {
+		return nil
+	}
+	return fmt.Errorf("%s: %w: %s", filepath.Base(cmd.Path), err, out)
 }
 
 // address is the url of one database on the test server.

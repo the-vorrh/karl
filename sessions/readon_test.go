@@ -14,15 +14,15 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/stream"
-	"github.com/janearc/karl/stream/streammock"
-	"github.com/janearc/vulture/generate"
+	"github.com/the-vorrh/karl/stream"
+	"github.com/the-vorrh/karl/stream/streammock"
+	"github.com/the-vorrh/vulture/generate"
 	"go.uber.org/mock/gomock"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
 
-//go:generate go tool mockgen -package streammock -destination ../stream/streammock/index.go github.com/janearc/karl/stream Index
+//go:generate go tool mockgen -package streammock -destination ../stream/streammock/index.go github.com/the-vorrh/karl/stream Index
 
 // pool are the scenarios whose lines the made sessions are cut from.
 var pool = []string{"compaction", "copies", "copies-twice", "damaged",
@@ -518,7 +518,7 @@ func TestAStateThatCannotBeUsedIsNotReadOnFrom(t *testing.T) {
 func TestTheVultureReadOnWithIsTheOneBuilt(t *testing.T) {
 	t.Parallel()
 	mod, err := os.ReadFile("../go.mod")
-	want := "github.com/janearc/vulture " + vultureRead + "\n"
+	want := "github.com/the-vorrh/vulture " + vultureRead + "\n"
 	if err != nil || !bytes.Contains(mod, []byte(want)) {
 		t.Fatalf("go.mod does not require vulture %s: %v\n"+
 			"see claudeMarks, then change vultureRead", vultureRead, err)

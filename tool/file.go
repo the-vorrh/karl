@@ -7,8 +7,8 @@ import (
 	"path"
 	"strings"
 
-	"github.com/janearc/karl/recall"
-	"github.com/janearc/karl/store"
+	"github.com/the-vorrh/karl/recall"
+	"github.com/the-vorrh/karl/store"
 )
 
 const (

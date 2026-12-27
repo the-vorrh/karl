@@ -5,9 +5,9 @@ import (
 	"context"
 	"slices"
 
-	"github.com/janearc/karl/measure"
-	"github.com/janearc/karl/search/segment"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/measure"
+	"github.com/the-vorrh/karl/search/segment"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // compareRefs orders refs.

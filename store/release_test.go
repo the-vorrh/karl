@@ -5,7 +5,7 @@ package store
 import (
 	"testing"
 
-	"github.com/janearc/karl/internal/pgtest"
+	"github.com/the-vorrh/karl/internal/pgtest"
 )
 
 // TestReleaseEndsTheServerProcess asks which server process serves a store,

@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // TestAMessageDeliveredMidTurnIsATurn gives its words, dated when typed,

@@ -3,7 +3,7 @@ package stream
 import (
 	"strings"
 
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 )
 
 // Speaker is who a turn is from, as karl reads it. The stored event is not

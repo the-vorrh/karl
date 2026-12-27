@@ -77,10 +77,10 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/janearc/karl/measure"
-	"github.com/janearc/karl/search/segment"
-	"github.com/janearc/karl/store"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/measure"
+	"github.com/the-vorrh/karl/search/segment"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // Store is what recall needs of a store, which *store.Store has.

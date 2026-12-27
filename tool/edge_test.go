@@ -10,10 +10,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/recall"
-	"github.com/janearc/karl/store"
-	"github.com/janearc/karl/tool/toolmock"
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
+	"github.com/the-vorrh/karl/recall"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/karl/tool/toolmock"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 	"go.uber.org/mock/gomock"
 )
 

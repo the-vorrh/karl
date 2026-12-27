@@ -9,15 +9,15 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/internal/answer"
-	"github.com/janearc/karl/measure"
-	"github.com/janearc/karl/recall"
-	"github.com/janearc/karl/serve"
-	"github.com/janearc/karl/serve/servemock"
-	"github.com/janearc/karl/store"
-	"github.com/janearc/karl/stream"
-	"github.com/janearc/karl/tool"
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
+	"github.com/the-vorrh/karl/internal/answer"
+	"github.com/the-vorrh/karl/measure"
+	"github.com/the-vorrh/karl/recall"
+	"github.com/the-vorrh/karl/serve"
+	"github.com/the-vorrh/karl/serve/servemock"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/karl/stream"
+	"github.com/the-vorrh/karl/tool"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 	"github.com/uber-go/tally/v4"
 	"go.uber.org/mock/gomock"
 )
@@ -53,12 +53,12 @@ func ask(
 	t *testing.T, karl serve.Karl, request string, as serve.Currency,
 ) string {
 	t.Helper()
-	text, err := answer.Answerer{Zone: time.UTC}.Answer(
+	got, err := answer.Answerer{Zone: time.UTC}.Answer(
 		t.Context(), karl, []byte(request), as)
 	if err != nil {
 		t.Fatal(err)
 	}
-	return text
+	return got.Text
 }
 
 // TestReadTakesEveryField reads a request that sets each of the tool's.
@@ -137,7 +137,7 @@ func TestAnswerIsTheTools(t *testing.T) {
 		got, err := answer.Answerer{Zone: time.UTC}.Answer(
 			ctx, karl, []byte(request), serve.Currency{})
 		m.End(&err)
-		if err != nil || !strings.Contains(got, "ada «the quokka") {
+		if err != nil || !strings.Contains(got.Text, "ada «the quokka") {
 			t.Fatalf("%s gave %q, %v", request, got, err)
 		}
 		name := move + "+"

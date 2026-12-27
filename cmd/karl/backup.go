@@ -15,10 +15,10 @@ import (
 	"os"
 
 	"filippo.io/age"
-	"github.com/janearc/karl/backup"
-	"github.com/janearc/karl/store"
-	"github.com/janearc/puzzlemouth/pzm"
-	"github.com/janearc/puzzlemouth/verb"
+	"github.com/the-vorrh/karl/backup"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/puzzlemouth/pzm"
+	"github.com/the-vorrh/puzzlemouth/verb"
 )
 
 // vault is what a backup is made of and restored into, as *store.Store is.
@@ -148,6 +148,7 @@ func (k keeping) write(
 	if err != nil {
 		return err
 	}
+	defer seldom()()
 	paced, refused := pace(call.Share())
 	counts, err := backup.Write(ctx, out, held, keys, paced)
 	size, err := finish(errors.Join(err, *refused))
@@ -297,6 +298,7 @@ func unlocked(call pzm.Call, path string, do func(opened) error) error {
 // check is karl backup --check.
 func (k keeping) check(call pzm.Call, path string) error {
 	return unlocked(call, path, func(file opened) error {
+		defer seldom()()
 		paced, refused := pace(call.Share())
 		counts, err := backup.Check(file.in, file.keys, paced)
 		if err := errors.Join(err, *refused); err != nil {
@@ -334,6 +336,7 @@ func (k keeping) fill(call pzm.Call, url string, file opened) error {
 	}
 	defer done()
 	var counts backup.Counts
+	defer seldom()()
 	paced, refused := pace(call.Share())
 	_, err = into.Load(ctx,
 		backup.Rows(file.in, file.keys, &counts, paced))

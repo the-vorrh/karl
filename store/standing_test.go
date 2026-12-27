@@ -9,8 +9,8 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/janearc/karl/internal/pgtest"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/internal/pgtest"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // stood is each session by its key, as it stands.

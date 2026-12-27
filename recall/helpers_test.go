@@ -13,11 +13,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/internal/pgtest"
-	"github.com/janearc/karl/recall/recallmock"
-	"github.com/janearc/karl/store"
-	"github.com/janearc/karl/stream"
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
+	"github.com/the-vorrh/karl/internal/pgtest"
+	"github.com/the-vorrh/karl/recall/recallmock"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/karl/stream"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 	"go.uber.org/mock/gomock"
 )
 

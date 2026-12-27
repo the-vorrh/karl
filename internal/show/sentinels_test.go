@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/sentinel"
-	"github.com/janearc/karl/serve"
+	"github.com/the-vorrh/karl/sentinel"
+	"github.com/the-vorrh/karl/serve"
 )
 
 // TestStateListsWhatTheSentinelsSay writes a line for each thing said, by

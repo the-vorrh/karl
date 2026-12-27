@@ -5,9 +5,9 @@ package shim
 import (
 	"testing"
 
-	"github.com/janearc/karl/internal/shim/shimmock"
-	"github.com/janearc/karl/serve"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
+	"github.com/the-vorrh/karl/internal/shim/shimmock"
+	"github.com/the-vorrh/karl/serve"
 	"go.uber.org/mock/gomock"
 )
 
@@ -33,7 +33,8 @@ func TestAHarnessNeedSayNothing(t *testing.T) {
 		return karl
 	})
 	_, err := d.call(t.Context(), &mcp.CallToolRequest{
-		Session: &mcp.ServerSession{}, Params: &mcp.CallToolParamsRaw{}})
+		Session: &mcp.ServerSession{}, Params: &mcp.CallToolParamsRaw{}},
+		&handing{})
 	if err != nil || named != "" {
 		t.Errorf("asked as %q, %v", named, err)
 	}

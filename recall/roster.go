@@ -6,7 +6,7 @@ import (
 	"slices"
 	"sync/atomic"
 
-	"github.com/janearc/karl/store"
+	"github.com/the-vorrh/karl/store"
 )
 
 // Who holds what, and how each session stands, are as of the last follow.

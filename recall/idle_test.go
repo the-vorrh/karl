@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/search/segment"
-	"github.com/janearc/karl/store"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/search/segment"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // TestNothingNewIsNotWrittenAgain follows twice with a clock that makes

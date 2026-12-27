@@ -15,9 +15,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/janearc/karl/measure"
-	"github.com/janearc/karl/search"
-	"github.com/janearc/karl/search/segment"
+	"github.com/the-vorrh/karl/measure"
+	"github.com/the-vorrh/karl/search"
+	"github.com/the-vorrh/karl/search/segment"
 )
 
 // The index is a folder of segments and the manifest that names them. A
@@ -386,7 +386,7 @@ func lock(path string) (release func(), held bool, err error) {
 	if err != nil {
 		return nil, false, err
 	}
-	release = func() { _ = f.Close() }
+	release = func() { letGo(f) }
 	err = syscall.Flock(int(f.Fd()), syscall.LOCK_EX|syscall.LOCK_NB)
 	if errors.Is(err, syscall.EWOULDBLOCK) {
 		return release, false, nil
@@ -396,6 +396,16 @@ func lock(path string) (release func(), held bool, err error) {
 		return nil, false, err
 	}
 	return release, true, nil
+}
+
+// letGo unlocks a lock file and closes it. Closing alone is not enough: a
+// program being started has a copy of each open file until it runs, and the
+// lock is held for as long as any copy is open. The next to ask would then
+// be told that another process writes the index.
+func letGo(f *os.File) {
+	// #nosec G115 -- a descriptor is a small number
+	_ = syscall.Flock(int(f.Fd()), syscall.LOCK_UN)
+	_ = f.Close()
 }
 
 // tidy removes what a writer that stopped left unnamed: what neither

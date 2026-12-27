@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/serve"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/serve"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // wants compares what was read.

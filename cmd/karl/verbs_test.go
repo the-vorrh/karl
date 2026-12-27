@@ -10,13 +10,13 @@ import (
 	"testing/fstest"
 	"time"
 
-	"github.com/janearc/karl/internal/client"
-	"github.com/janearc/karl/internal/client/clientmock"
-	"github.com/janearc/karl/journal"
-	"github.com/janearc/karl/measure"
-	"github.com/janearc/karl/serve"
-	"github.com/janearc/puzzlemouth/pzm"
-	"github.com/janearc/puzzlemouth/pzmtest"
+	"github.com/the-vorrh/karl/internal/client"
+	"github.com/the-vorrh/karl/internal/client/clientmock"
+	"github.com/the-vorrh/karl/journal"
+	"github.com/the-vorrh/karl/measure"
+	"github.com/the-vorrh/karl/serve"
+	"github.com/the-vorrh/puzzlemouth/pzm"
+	"github.com/the-vorrh/puzzlemouth/pzmtest"
 	"go.uber.org/mock/gomock"
 )
 

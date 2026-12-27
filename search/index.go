@@ -6,7 +6,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/janearc/karl/search/segment"
+	"github.com/the-vorrh/karl/search/segment"
 )
 
 // compactAt is the fewest replaced documents worth rebuilding the lists

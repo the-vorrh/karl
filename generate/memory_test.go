@@ -6,8 +6,8 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/janearc/karl/generate"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/generate"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // The two sizes read, and how much more the larger may hold. Keeping even

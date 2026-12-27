@@ -16,9 +16,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/janearc/karl/collect"
-	"github.com/janearc/karl/sentinel"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/collect"
+	"github.com/the-vorrh/karl/sentinel"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // Listed is a source and when what it reads was last written.
@@ -218,7 +218,16 @@ func claim(dir string) (net.Listener, func(), error) {
 		_ = lock.Close()
 		return nil, nil, fmt.Errorf("serve: %w", err)
 	}
-	return listener, func() { _ = lock.Close() }, nil
+	return listener, func() { letGo(lock) }, nil
+}
+
+// letGo gives the folder up. Closing the file alone gives it up only once
+// nothing else has the file open, as a process being started may for a
+// moment, and then the next to claim the folder is refused.
+func letGo(lock *os.File) {
+	// #nosec G115 -- a descriptor is a small number
+	_ = syscall.Flock(int(lock.Fd()), syscall.LOCK_UN)
+	_ = lock.Close()
 }
 
 // errRunning says another process has the folder.

@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/recall"
+	"github.com/the-vorrh/karl/recall"
 )
 
 // talked is a time told in so many stretches, each of some turns.

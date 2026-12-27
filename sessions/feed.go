@@ -6,9 +6,9 @@ import (
 	"os"
 	"strings"
 
-	"github.com/janearc/vulture"
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
 	"github.com/klauspost/compress/zstd"
+	"github.com/the-vorrh/vulture"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 )
 
 // fed is one thing vulture gives: an event, or a queue operation, which no

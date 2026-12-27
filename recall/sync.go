@@ -6,8 +6,8 @@ import (
 	"maps"
 	"slices"
 
-	"github.com/janearc/karl/measure"
-	"github.com/janearc/karl/store"
+	"github.com/the-vorrh/karl/measure"
+	"github.com/the-vorrh/karl/store"
 )
 
 // anchor is the last event read, to know the store by.

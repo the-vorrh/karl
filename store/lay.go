@@ -14,9 +14,9 @@ import (
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgtype"
-	"github.com/janearc/karl/measure"
-	"github.com/janearc/karl/store/internal/block"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/measure"
+	"github.com/the-vorrh/karl/store/internal/block"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // chunkRows bounds how many events one message to the server carries. A

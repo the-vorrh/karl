@@ -12,11 +12,12 @@ import (
 	"slices"
 	"strings"
 	"sync"
+	"syscall"
 	"testing"
 
-	"github.com/janearc/karl/internal/pgtest"
-	"github.com/janearc/karl/search/segment"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/internal/pgtest"
+	"github.com/the-vorrh/karl/search/segment"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // errDown is a made up failure of the store.
@@ -546,6 +547,42 @@ func TestTwoProcesses(t *testing.T) {
 	if _, last := onDisk(t, path); last != 2 {
 		t.Fatal(last)
 	}
+}
+
+// TestLockLetGo lets a lock go while a copy of its file is open, as one is
+// in a program that is only just being started.
+//
+//	tests: letGo
+//	behaviour: the lock can be had again at once, whoever has a copy
+//	anti-test of: TestTwoProcesses
+//	ft:id=karl.recall.file.lock_let_go
+//	ft:role=correctness
+//	ft:inputs=inline
+//	ft:constraints=deterministic;temp-files
+//	ft:objective=none
+//	added: 2026-12-27
+func TestLockLetGo(t *testing.T) {
+	t.Parallel()
+	path := filepath.Join(t.TempDir(), "lock")
+	f, err := os.Create(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	fd := int(f.Fd())
+	if err := syscall.Flock(fd, syscall.LOCK_EX); err != nil {
+		t.Fatal(err)
+	}
+	other, err := syscall.Dup(fd)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = syscall.Close(other) }()
+	letGo(f)
+	release, held, err := lock(path)
+	if err != nil || !held {
+		t.Fatal("still locked", held, err)
+	}
+	release()
 }
 
 // rereadBy is whether a search, the latest, one speaker's latest and a path

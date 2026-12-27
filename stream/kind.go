@@ -1,6 +1,6 @@
 package stream
 
-import vulturev1 "github.com/janearc/vulture/api/vulture/v1"
+import vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 
 // kinds is how far apart the kinds of two sorts of event are numbered. It
 // leaves room for every kind of turn between them.

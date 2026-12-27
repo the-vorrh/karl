@@ -103,20 +103,47 @@ func (c *child) hear(t *testing.T, so string) string {
 	return ""
 }
 
+// held reads the lock file of whatever postgres is in a folder: its process,
+// which is below zero while initdb has postgres lay the folder out, and its
+// shared memory segment, which is empty until it has one.
+func held(dir string) (pid int, segment string) {
+	at := filepath.Join(dir, "data", "postmaster.pid")
+	says, err := os.ReadFile(at)
+	if err != nil {
+		return 0, ""
+	}
+	lines := strings.Split(string(says), "\n")
+	pid, err = strconv.Atoi(strings.TrimSpace(lines[0]))
+	if err != nil {
+		return 0, ""
+	}
+	if len(lines) > 6 {
+		if key := strings.Fields(lines[6]); len(key) == 2 {
+			segment = key[1]
+		}
+	}
+	return pid, segment
+}
+
 // server is the process of the server in a folder, or zero when there is
 // none yet.
 func server(dir string) int {
-	at := filepath.Join(dir, "data", "postmaster.pid")
-	held, err := os.ReadFile(at)
+	pid, _ := held(dir)
+	return max(pid, 0)
+}
+
+// released fails if a shared memory segment is still on the machine.
+func released(t *testing.T, segment string) {
+	t.Helper()
+	listed, err := exec.Command("ipcs", "-m").Output()
 	if err != nil {
-		return 0
+		t.Fatal(err)
 	}
-	first, _, _ := strings.Cut(string(held), "\n")
-	pid, err := strconv.Atoi(strings.TrimSpace(first))
-	if err != nil {
-		return 0
+	for line := range strings.Lines(string(listed)) {
+		if f := strings.Fields(line); len(f) > 1 && f[1] == segment {
+			t.Error("a segment is left:", line)
+		}
 	}
-	return pid
 }
 
 // gone waits until a folder and the server that was in it are no more.
@@ -196,6 +223,41 @@ func TestAKilledRunLeavesNoServer(t *testing.T) {
 			gone(t, c.dir, pid)
 		})
 	}
+}
+
+// TestAKilledRunLeavesNoSegment kills a child's whole process group while
+// initdb has a postgres at work, which holds a shared memory segment. One
+// killed there would leave it on the machine for good.
+//
+//	tests: layOut
+//	behaviour: initdb outlives a killed run, and its segment is given back
+//	anti-test of: TestARunThatEndsLeavesNoServer
+//	ft:id=karl.internal.pgtest.segment-kept
+//	ft:role=correctness
+//	ft:inputs=inline
+//	ft:constraints=env-gated;postgres
+//	ft:objective=none
+//	added: 2026-12-27
+func TestAKilledRunLeavesNoSegment(t *testing.T) {
+	t.Parallel()
+	c := begin(t, "stay")
+	pid, segment := 0, ""
+	for range 30000 {
+		if pid, segment = held(c.dir); segment != "" {
+			break
+		}
+		time.Sleep(time.Millisecond)
+	}
+	if pid >= 0 || segment == "" {
+		t.Fatal("initdb was not seen at work:", pid, segment)
+	}
+	err := syscall.Kill(-c.cmd.Process.Pid, syscall.SIGKILL)
+	if err != nil {
+		t.Fatal(err)
+	}
+	_ = c.cmd.Wait()
+	gone(t, c.dir, 0)
+	released(t, segment)
 }
 
 // TestNoSegmentIsSaidPlainly explains what postgres says when the machine

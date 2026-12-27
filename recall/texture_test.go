@@ -9,7 +9,7 @@ import (
 	"math/rand/v2"
 	"strings"
 
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 )
 
 // texture gives made events words of real size and a vocabulary that grows.

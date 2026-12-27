@@ -7,8 +7,8 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/janearc/karl/generate"
-	"github.com/janearc/karl/recall"
+	"github.com/the-vorrh/karl/generate"
+	"github.com/the-vorrh/karl/recall"
 )
 
 // The things asked of every question's answer.

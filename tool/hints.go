@@ -6,7 +6,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // namesMost is the most names one hint offers.

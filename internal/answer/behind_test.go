@@ -7,7 +7,7 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"github.com/janearc/karl/tool"
+	"github.com/the-vorrh/karl/tool"
 )
 
 // TestNoRoomThatCanBeMade puts the line on listings at the ceiling: one

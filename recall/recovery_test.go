@@ -13,8 +13,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/janearc/karl/search/segment"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/search/segment"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // segmentsAt are the paths of the segment files of an index, in order.

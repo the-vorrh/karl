@@ -10,8 +10,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/janearc/karl/internal/pgtest"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/internal/pgtest"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // holdKey holds an event key in an open transaction, so that a write of the

@@ -18,9 +18,9 @@ import (
 	"fmt"
 
 	"github.com/jackc/pgx/v5"
-	"github.com/janearc/karl/measure"
-	"github.com/janearc/karl/stream"
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
+	"github.com/the-vorrh/karl/measure"
+	"github.com/the-vorrh/karl/stream"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protoreflect"
 )

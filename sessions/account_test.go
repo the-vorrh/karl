@@ -9,11 +9,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/janearc/karl/stream"
-	"github.com/janearc/vulture"
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
-	"github.com/janearc/vulture/generate"
-	"github.com/janearc/vulture/generate/database"
+	"github.com/the-vorrh/karl/stream"
+	"github.com/the-vorrh/vulture"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
+	"github.com/the-vorrh/vulture/generate"
+	"github.com/the-vorrh/vulture/generate/database"
 )
 
 // planted are the made histories that hold what a sentinel is for: a line

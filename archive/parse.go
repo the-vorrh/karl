@@ -17,7 +17,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 )
 
 // stampLayout is how headers write time. They carry no zone and are UTC.

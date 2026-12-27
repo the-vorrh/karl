@@ -12,9 +12,9 @@ import (
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/janearc/karl/internal/pgtest"
-	"github.com/janearc/karl/stream"
-	"github.com/janearc/vulture/cite"
+	"github.com/the-vorrh/karl/internal/pgtest"
+	"github.com/the-vorrh/karl/stream"
+	"github.com/the-vorrh/vulture/cite"
 )
 
 // trip fails one statement, the nth sent after it is set.

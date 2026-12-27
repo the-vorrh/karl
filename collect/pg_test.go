@@ -11,10 +11,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/janearc/karl/archive"
-	"github.com/janearc/karl/internal/pgtest"
-	"github.com/janearc/karl/store"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/archive"
+	"github.com/the-vorrh/karl/internal/pgtest"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // TestMain runs the tests beside a Postgres of their own.

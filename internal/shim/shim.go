@@ -12,9 +12,9 @@ import (
 	"errors"
 	"io"
 
-	"github.com/janearc/karl/serve"
-	"github.com/janearc/karl/tool"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
+	"github.com/the-vorrh/karl/serve"
+	"github.com/the-vorrh/karl/tool"
 )
 
 //go:generate -command mock go tool mockgen -package shimmock
@@ -23,6 +23,7 @@ import (
 // Asker puts a request to karl, as serve.Client does.
 type Asker interface {
 	Ask(ctx context.Context, request []byte) (serve.Reply, error)
+	Received(ctx context.Context, receipt string) error
 }
 
 // Dial makes an Asker that says which harness asks.
@@ -35,37 +36,36 @@ const Absent = "karl is not running, so nothing can be recalled. " +
 // Run serves MCP on in and out until in ends. Nothing else is written to
 // out. The tool is declared as it is, one that only reads and stays on this
 // machine: a harness told nothing has to suppose the worst of each call.
+// What it moves is only a reader's place in its own mail.
 func Run(
 	ctx context.Context, in io.Reader, out io.Writer,
 	version string, dial Dial,
 ) error {
 	server := mcp.NewServer(
 		&mcp.Implementation{Name: "karl", Version: version}, nil)
-	closed := false
+	closed, way := false, &handing{out: out}
 	server.AddTool(&mcp.Tool{Name: "karl", Description: tool.Description,
 		Annotations: &mcp.ToolAnnotations{Title: "karl",
-			ReadOnlyHint: true, IdempotentHint: true,
-			OpenWorldHint: &closed},
-		InputSchema: json.RawMessage(tool.Schema)}, dial.call)
+			ReadOnlyHint: true, OpenWorldHint: &closed},
+		InputSchema: json.RawMessage(tool.Schema)},
+		func(ctx context.Context, asked *mcp.CallToolRequest) (
+			*mcp.CallToolResult, error) {
+			return dial.call(ctx, asked, way)
+		})
 	return server.Run(ctx, &mcp.IOTransport{
-		Reader: io.NopCloser(in), Writer: open{out}})
+		Reader: io.NopCloser(in), Writer: way})
 }
-
-// open is a writer whose closing leaves it open, as stdout is.
-type open struct{ io.Writer }
-
-// Close does nothing.
-func (open) Close() error { return nil }
 
 // call passes one call of the tool to karl.
 func (d Dial) call(
-	ctx context.Context, asked *mcp.CallToolRequest,
+	ctx context.Context, asked *mcp.CallToolRequest, way *handing,
 ) (*mcp.CallToolResult, error) {
 	request := []byte(asked.Params.Arguments)
 	if len(request) == 0 {
 		request = []byte("{}")
 	}
-	reply, err := d(client(asked.Session)).Ask(ctx, request)
+	karl := d(client(asked.Session))
+	reply, err := karl.Ask(ctx, request)
 	switch {
 	case errors.Is(err, serve.ErrNotRunning):
 		return said(Absent, true), nil
@@ -73,6 +73,12 @@ func (d Dial) call(
 		return said("karl could not be asked: "+err.Error(), true), nil
 	case reply.Reason != "":
 		return said(reply.Reason, true), nil
+	}
+	if reply.Receipt != "" {
+		way.expect(reply.Answer, func(ctx context.Context) {
+			// What karl is not told of, it gives again.
+			_ = karl.Received(ctx, reply.Receipt)
+		})
 	}
 	return said(reply.Answer, false), nil
 }

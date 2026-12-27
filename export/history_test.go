@@ -9,11 +9,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/collect"
-	"github.com/janearc/karl/export"
-	"github.com/janearc/karl/generate"
-	"github.com/janearc/karl/internal/pgtest"
-	"github.com/janearc/karl/store"
+	"github.com/the-vorrh/karl/collect"
+	"github.com/the-vorrh/karl/export"
+	"github.com/the-vorrh/karl/generate"
+	"github.com/the-vorrh/karl/internal/pgtest"
+	"github.com/the-vorrh/karl/store"
 )
 
 // TestMain runs the tests beside a throwaway Postgres.

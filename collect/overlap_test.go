@@ -7,9 +7,9 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/janearc/karl/archive"
-	"github.com/janearc/karl/store"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/archive"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // read reads made up directories, all of which must be sound.

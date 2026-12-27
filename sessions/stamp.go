@@ -6,8 +6,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/janearc/vulture"
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
+	"github.com/the-vorrh/vulture"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 )
 
 // revision numbers how a session is read. Raise it when a change here, or

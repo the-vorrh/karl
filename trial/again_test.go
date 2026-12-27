@@ -8,9 +8,9 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/janearc/karl/generate"
-	"github.com/janearc/karl/recall"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/generate"
+	"github.com/the-vorrh/karl/recall"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // unstamped are the sources with no stamps, so that each is read again.

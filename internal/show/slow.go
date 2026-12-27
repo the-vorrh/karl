@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/janearc/karl/measure"
+	"github.com/the-vorrh/karl/measure"
 )
 
 // Slow writes the slow ones, each with its stages, what it went through and

@@ -4,7 +4,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/janearc/karl/search/segment"
+	"github.com/the-vorrh/karl/search/segment"
 )
 
 // Joins says how the dictionaries of words are joined when segments are

@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/measure"
-	"github.com/janearc/karl/serve"
-	"github.com/janearc/karl/serve/servemock"
+	"github.com/the-vorrh/karl/measure"
+	"github.com/the-vorrh/karl/serve"
+	"github.com/the-vorrh/karl/serve/servemock"
 	"github.com/uber-go/tally/v4"
 	"go.uber.org/mock/gomock"
 )

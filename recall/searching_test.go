@@ -6,7 +6,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // TestNoQuestionIsLeftCounted asks each kind of question that merging gives

@@ -5,7 +5,7 @@ import (
 	"context"
 	"slices"
 
-	"github.com/janearc/karl/collect"
+	"github.com/the-vorrh/karl/collect"
 )
 
 // identity is one copy of one session.

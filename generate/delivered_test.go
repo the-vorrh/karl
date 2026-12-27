@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/janearc/karl/generate"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/generate"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // TestSentByWhom reads who sent each made delivery with karl's rule, and

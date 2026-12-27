@@ -14,8 +14,8 @@ import (
 	"maps"
 	"slices"
 
-	"github.com/janearc/karl/search"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/search"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // snapshot is as much of a state as a walk reads, which does not change.
@@ -33,13 +33,15 @@ type snapshot struct {
 	// being read again.
 	damaged   int
 	rereading bool
+	// last is the highest id read.
+	last int64
 }
 
 // snapshot takes the state as it stands, for a query, or with none for a
 // walk of notes. The state must be held still while it does.
 func (st *state) snapshot(query string) *snapshot {
 	st.shared.Store(true)
-	s := &snapshot{docs: st.docs, roster: st.roster.held(),
+	s := &snapshot{docs: st.docs, roster: st.roster.held(), last: st.last,
 		sessions: slices.Clip(st.sessions),
 		damaged:  st.skipped(), rereading: len(st.holes) > 0}
 	if query != "" {

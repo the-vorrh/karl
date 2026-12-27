@@ -7,10 +7,10 @@ import (
 	"math"
 	"slices"
 
-	"github.com/janearc/karl/measure"
-	"github.com/janearc/karl/store"
-	"github.com/janearc/karl/stream"
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
+	"github.com/the-vorrh/karl/measure"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/karl/stream"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 )
 
 // unreadKinds are the findings that mean something was not read: a line

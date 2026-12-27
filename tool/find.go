@@ -9,10 +9,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/janearc/karl/recall"
-	"github.com/janearc/karl/store"
-	"github.com/janearc/karl/stream"
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
+	"github.com/the-vorrh/karl/recall"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/karl/stream"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 )
 
 const (

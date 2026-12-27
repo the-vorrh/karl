@@ -13,8 +13,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/janearc/karl/store"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/karl/stream"
 )
 
 //go:generate -command mock go tool mockgen -package exportmock

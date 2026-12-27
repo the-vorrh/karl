@@ -7,7 +7,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/janearc/karl/sentinel"
+	"github.com/the-vorrh/karl/sentinel"
 )
 
 // Failure is something that could not be read or stored.

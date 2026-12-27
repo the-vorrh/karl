@@ -10,11 +10,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/janearc/karl/measure"
-	"github.com/janearc/karl/recall"
-	"github.com/janearc/karl/store"
-	"github.com/janearc/karl/stream"
-	"github.com/janearc/vulture/cite"
+	"github.com/the-vorrh/karl/measure"
+	"github.com/the-vorrh/karl/recall"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/karl/stream"
+	"github.com/the-vorrh/vulture/cite"
 )
 
 const (
@@ -36,6 +36,11 @@ type Karl interface {
 	Naming(ctx context.Context, asked recall.Asked, span stream.Span,
 		limit int) (recall.Naming, error)
 	Unreadable(ctx context.Context, span stream.Span) (recall.Gaps, error)
+	Since(ctx context.Context, query string, after int64,
+		span stream.Span, most int) (recall.News, error)
+	NameOf(session string) string
+	Mark(ctx context.Context, source string) (string, error)
+	MoveMark(ctx context.Context, source, from, to string) (bool, error)
 	Get(ctx context.Context, ids []int64) ([]store.Stored, error)
 	Refs(ctx context.Context, prefix string, limit int) (
 		[]store.Stored, error)
@@ -52,17 +57,28 @@ type Karl interface {
 	Identify(ctx context.Context, asked string) ([]store.Identity, error)
 }
 
+// Given is an answer. With a receipt, it is something to be counted as given
+// only once whoever asked has it, and says so by giving the receipt back.
+type Given struct {
+	Text, Receipt string
+}
+
 // Answerer answers a request, whose fields serve knows nothing of. as says
 // how current karl is, for the answer to say when karl is behind.
 type Answerer interface {
 	Answer(ctx context.Context, karl Karl, request []byte, as Currency) (
-		string, error)
+		Given, error)
+	// Received is told of a receipt given back.
+	Received(ctx context.Context, karl Karl, receipt string) error
 }
 
 // Reply is what comes back over the socket: an answer, or why there is none.
 type Reply struct {
 	Answer string `json:"answer,omitempty"`
 	Reason string `json:"reason,omitempty"`
+	// Receipt is to be given to Received once the answer has been handed
+	// on, and is empty when nothing depends on that.
+	Receipt string `json:"receipt,omitempty"`
 	// As is how current karl was when it answered.
 	As Currency `json:"as"`
 }
@@ -80,6 +96,7 @@ func (s *Server) handler() http.Handler {
 		r *http.Request) {
 		s.ask(w, r, busy)
 	})
+	mux.HandleFunc("POST /received", s.received)
 	mux.HandleFunc("GET /slow", s.slow)
 	mux.HandleFunc("GET /stats", s.stats)
 	return mux
@@ -221,12 +238,13 @@ func (s *Server) work(ctx context.Context, request []byte) (Reply, int) {
 		return s.refusal(away, s.unanswered())
 	case err != nil:
 		return s.refusal(http.StatusInternalServerError, err.Error())
-	case len(answer) > MaxAnswer:
+	case len(answer.Text) > MaxAnswer:
 		return s.refusal(http.StatusInternalServerError,
 			"the answer is over a megabyte; ask for less")
 
 	}
-	return Reply{Answer: s.concerns(answer), As: as}, http.StatusOK
+	return Reply{Answer: s.concerns(answer.Text), Receipt: answer.Receipt,
+		As: as}, http.StatusOK
 }
 
 // unanswered is what to do about a database that did not answer, from what

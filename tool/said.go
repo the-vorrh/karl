@@ -7,9 +7,9 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/janearc/karl/store"
-	"github.com/janearc/karl/stream"
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/karl/stream"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 )
 
 // Whose words by asks for. A summary is the agent's, written by it.

@@ -6,7 +6,7 @@ package store
 import (
 	"iter"
 
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/stream"
 	"google.golang.org/protobuf/proto"
 )
 

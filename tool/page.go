@@ -6,7 +6,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/janearc/karl/store"
+	"github.com/the-vorrh/karl/store"
 )
 
 // moreMost is room kept for the line that says how to get the next part.

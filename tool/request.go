@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/janearc/karl/store"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // whoMost is the most parties one request can name.
@@ -24,6 +24,8 @@ type question struct {
 	span stream.Span
 	// zone is where its times are.
 	zone *time.Location
+	// receipt is for the mail given, or empty.
+	receipt string
 }
 
 // layout is a way a time can be written, and how long what it names is.
@@ -51,6 +53,7 @@ func read(ctx context.Context, karl Karl, req Request) (*question, error) {
 	req.Find = strings.TrimSpace(req.Find)
 	req.File = strings.TrimSpace(req.File)
 	req.Tool = strings.TrimSpace(req.Tool)
+	req.Mail = strings.TrimSpace(req.Mail)
 	q := &question{karl: karl, req: req, zone: cmp.Or(karl.Zone, time.UTC)}
 	if err := check(req); err != nil {
 		return nil, err
@@ -69,6 +72,9 @@ func read(ctx context.Context, karl Karl, req Request) (*question, error) {
 func check(req Request) error {
 	spanned := len(req.Who) > 0 || req.From != "" || req.To != ""
 	switch {
+	case req.Mail != "" && (len(req.Who) > 0 || req.Find != "" ||
+		req.Pull != "" || req.File != "" || req.By != ""):
+		return refuse("mail goes alone, or with from and to")
 	case req.Around < 0:
 		return refuse("around cannot be negative")
 	case req.Topic < 0:
@@ -88,7 +94,8 @@ func check(req Request) error {
 		const say = `tool goes with file: ` +
 			`{"file":"go.mod","tool":"Edit"}`
 		return refuse(say)
-	case req.Pull == "" && req.File == "" && req.Find == "" && !spanned:
+	case req.Pull == "" && req.File == "" && req.Find == "" && !spanned &&
+		req.Mail == "":
 		const say = `say find, who, from, to, pull or file: ` +
 			`{"find":"words"}`
 		return refuse(say)

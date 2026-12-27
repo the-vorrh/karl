@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/measure"
-	"github.com/janearc/karl/recall"
+	"github.com/the-vorrh/karl/measure"
+	"github.com/the-vorrh/karl/recall"
 	"go.uber.org/mock/gomock"
 )
 

@@ -9,9 +9,9 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/janearc/karl/search"
-	"github.com/janearc/karl/store"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/search"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // The old find holds every match, ranks them all and groups them all. It is

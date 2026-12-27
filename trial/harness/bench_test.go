@@ -15,12 +15,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/collect"
-	"github.com/janearc/karl/generate"
-	"github.com/janearc/karl/internal/answer"
-	"github.com/janearc/karl/internal/pgtest"
-	"github.com/janearc/karl/serve"
-	"github.com/janearc/karl/store"
+	"github.com/the-vorrh/karl/collect"
+	"github.com/the-vorrh/karl/generate"
+	"github.com/the-vorrh/karl/internal/answer"
+	"github.com/the-vorrh/karl/internal/pgtest"
+	"github.com/the-vorrh/karl/serve"
+	"github.com/the-vorrh/karl/store"
 )
 
 // The flags of a trial. Nothing is run without -spend.
@@ -170,7 +170,7 @@ func history(b *testing.B) *generate.Made {
 func built(b *testing.B) string {
 	bin := filepath.Join(b.TempDir(), "karl")
 	cmd := exec.Command("go", "build", "-o", bin,
-		"github.com/janearc/karl/cmd/karl")
+		"github.com/the-vorrh/karl/cmd/karl")
 	if out, err := cmd.CombinedOutput(); err != nil {
 		b.Fatalf("build karl: %v: %s", err, out)
 	}

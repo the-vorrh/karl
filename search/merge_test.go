@@ -9,7 +9,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/janearc/karl/search/segment"
+	"github.com/the-vorrh/karl/search/segment"
 	"pgregory.net/rapid"
 )
 

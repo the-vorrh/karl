@@ -5,7 +5,7 @@ package client
 import (
 	"context"
 
-	"github.com/janearc/karl/serve"
+	"github.com/the-vorrh/karl/serve"
 )
 
 //go:generate -command mock go tool mockgen -package clientmock
@@ -14,6 +14,7 @@ import (
 // Karl is a running karl, asked over its socket.
 type Karl interface {
 	Ask(ctx context.Context, request []byte) (serve.Reply, error)
+	Received(ctx context.Context, receipt string) error
 	Status(ctx context.Context) (serve.Status, error)
 	Update(ctx context.Context) (serve.Came, error)
 	Slow(ctx context.Context, hours, limit int) (serve.Slow, error)

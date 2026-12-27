@@ -12,10 +12,10 @@ import (
 	"os"
 	"time"
 
-	"github.com/janearc/karl/export"
-	"github.com/janearc/karl/store"
-	"github.com/janearc/puzzlemouth/pzm"
-	"github.com/janearc/puzzlemouth/share"
+	"github.com/the-vorrh/karl/export"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/puzzlemouth/pzm"
+	"github.com/the-vorrh/puzzlemouth/share"
 )
 
 // opener opens the store at a url, and returns what closes it.

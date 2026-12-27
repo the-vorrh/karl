@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"slices"
 
-	"github.com/janearc/karl/recall"
+	"github.com/the-vorrh/karl/recall"
 )
 
 const (
@@ -25,6 +25,9 @@ func (r Request) told() bool {
 // Most is the most bytes the answer to a request takes, when it is a
 // listing.
 func (r Request) Most() int {
+	if r.Mail != "" {
+		return mailMost
+	}
 	if r.told() {
 		return overMost
 	}

@@ -7,7 +7,7 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/janearc/karl/journal"
+	"github.com/the-vorrh/karl/journal"
 )
 
 // askerMost is the most of a session's id or directory that is written.

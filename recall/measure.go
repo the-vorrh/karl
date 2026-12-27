@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/janearc/karl/measure"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/measure"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // noteSpan tells a slow story which span was asked for.

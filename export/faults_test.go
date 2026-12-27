@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/export"
-	"github.com/janearc/karl/store"
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
+	"github.com/the-vorrh/karl/export"
+	"github.com/the-vorrh/karl/store"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 )
 
 // TestWhatIsCountedIsCountedExactly writes a subagent's session with names,

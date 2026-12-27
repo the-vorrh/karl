@@ -15,10 +15,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/janearc/karl/store"
-	"github.com/janearc/karl/wake"
-	"github.com/janearc/puzzlemouth/pzm"
-	"github.com/janearc/puzzlemouth/verb"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/karl/wake"
+	"github.com/the-vorrh/puzzlemouth/pzm"
+	"github.com/the-vorrh/puzzlemouth/verb"
 )
 
 // catchUp bounds the wait for karl to read what was just said. A harness

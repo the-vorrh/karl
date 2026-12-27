@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/internal/pgtest"
-	"github.com/janearc/karl/measure"
+	"github.com/the-vorrh/karl/internal/pgtest"
+	"github.com/the-vorrh/karl/measure"
 	"github.com/uber-go/tally/v4"
 )
 

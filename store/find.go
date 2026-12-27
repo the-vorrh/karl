@@ -9,9 +9,9 @@ import (
 	"strings"
 
 	"github.com/jackc/pgx/v5"
-	"github.com/janearc/karl/measure"
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
-	"github.com/janearc/vulture/cite"
+	"github.com/the-vorrh/karl/measure"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
+	"github.com/the-vorrh/vulture/cite"
 )
 
 // byRef reads the events whose refs lie in a range.

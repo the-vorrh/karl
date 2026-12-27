@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/generate"
+	"github.com/the-vorrh/karl/generate"
 )
 
 // day is a made up time.

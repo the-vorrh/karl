@@ -7,7 +7,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // inputs are what each line found was given, or said, sorted.

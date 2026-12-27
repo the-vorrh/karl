@@ -9,8 +9,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/janearc/karl/export"
-	"github.com/janearc/puzzlemouth/pzm"
+	"github.com/the-vorrh/karl/export"
+	"github.com/the-vorrh/puzzlemouth/pzm"
 	"go.uber.org/mock/gomock"
 )
 

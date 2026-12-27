@@ -15,11 +15,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/collect"
-	"github.com/janearc/karl/collect/collectmock"
-	"github.com/janearc/karl/serve"
-	"github.com/janearc/karl/serve/servemock"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/collect"
+	"github.com/the-vorrh/karl/collect/collectmock"
+	"github.com/the-vorrh/karl/serve"
+	"github.com/the-vorrh/karl/serve/servemock"
+	"github.com/the-vorrh/karl/stream"
 	"go.uber.org/mock/gomock"
 )
 
@@ -249,8 +249,11 @@ func (r *rig) ask(request string) serve.Reply {
 // says makes the answerer give an answer to any question.
 func (r *rig) says(answer string) {
 	r.answerer.EXPECT().Answer(gomock.Any(), gomock.Any(), gomock.Any(),
-		gomock.Any()).AnyTimes().Return(answer, nil)
+		gomock.Any()).AnyTimes().Return(text(answer), nil)
 }
+
+// text is an answer with no receipt.
+func text(answer string) serve.Given { return serve.Given{Text: answer} }
 
 // within is the path of a file in the rig's folder.
 func (r *rig) within(name string) string { return filepath.Join(r.dir, name) }

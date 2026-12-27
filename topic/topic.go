@@ -4,7 +4,7 @@ import (
 	"math"
 	"time"
 
-	"github.com/janearc/karl/search"
+	"github.com/the-vorrh/karl/search"
 )
 
 const (

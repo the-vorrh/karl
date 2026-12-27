@@ -5,9 +5,9 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/janearc/karl/search"
-	"github.com/janearc/karl/search/segment"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/search"
+	"github.com/the-vorrh/karl/search/segment"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // A piece is one segment in use: its words as search reads them, a note of

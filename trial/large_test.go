@@ -10,7 +10,7 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5"
-	"github.com/janearc/karl/generate"
+	"github.com/the-vorrh/karl/generate"
 )
 
 // large is a plan of the size a busy machine might hold.

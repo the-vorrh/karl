@@ -8,8 +8,8 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"github.com/janearc/karl/measure"
-	"github.com/janearc/karl/serve"
+	"github.com/the-vorrh/karl/measure"
+	"github.com/the-vorrh/karl/serve"
 )
 
 // TestWhatIsLeftOutIsSaidAndNoMore lists as many as are shown, and one

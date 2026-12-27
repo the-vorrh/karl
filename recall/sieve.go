@@ -6,9 +6,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/janearc/karl/store"
-	"github.com/janearc/karl/stream"
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/karl/stream"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 )
 
 // A sieve applies a span to events the index knows, as the store's Among

@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/internal/show"
-	"github.com/janearc/karl/journal"
+	"github.com/the-vorrh/karl/internal/show"
+	"github.com/the-vorrh/karl/journal"
 )
 
 // jotted are a question, one refused, and a trouble.

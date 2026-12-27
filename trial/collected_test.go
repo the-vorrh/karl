@@ -19,8 +19,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/internal/footprint"
-	"github.com/janearc/karl/serve"
+	"github.com/the-vorrh/karl/internal/footprint"
+	"github.com/the-vorrh/karl/serve"
 )
 
 // collectMB are the sizes of BenchmarkCollected's sources, collectPG the

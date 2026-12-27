@@ -9,9 +9,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/janearc/karl/store"
-	"github.com/janearc/karl/stream"
-	"github.com/janearc/vulture/cite"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/karl/stream"
+	"github.com/the-vorrh/vulture/cite"
 )
 
 const (

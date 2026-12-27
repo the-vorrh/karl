@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/janearc/karl/store"
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
+	"github.com/the-vorrh/karl/store"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protoreflect"

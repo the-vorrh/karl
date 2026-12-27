@@ -3,7 +3,7 @@ package generate
 import (
 	"slices"
 
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // Question is one thing to ask of a made stream, and the answer.

@@ -13,7 +13,7 @@ import (
 	"strconv"
 	"strings"
 
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 )
 
 // content is a digest of what an event says was said or done.

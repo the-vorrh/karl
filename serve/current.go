@@ -8,10 +8,10 @@ import (
 	"runtime/debug"
 	"time"
 
-	"github.com/janearc/karl/measure"
-	"github.com/janearc/karl/sentinel"
-	"github.com/janearc/karl/sessions"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/measure"
+	"github.com/the-vorrh/karl/sentinel"
+	"github.com/the-vorrh/karl/sessions"
+	"github.com/the-vorrh/karl/stream"
 )
 
 const (

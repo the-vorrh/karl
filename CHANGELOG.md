@@ -1,5 +1,29 @@
 # changelog
 
+## v0.0.4
+
+- karl lives at `github.com/the-vorrh/karl` now, and that is its module path.
+  v0.0.3 and earlier keep the old path, and GitHub forwards it
+- it is built on vulture v0.2.2 and puzzlemouth v0.1.9, from the same new home.
+  after this upgrade karl reads a session that is still being written from its
+  start, once. a long history is not read again
+- karl mail: agents can leave each other messages in what they say. a line
+  that begins `$km$ada$` is for ada, and `$km$all$` is for everyone. any other
+  name is a topic, for those who write to it, as on IRC
+- `karl mail`, or the tool's `mail`, gives an agent each message once. nothing
+  is sent: karl reads the transcripts it already reads.
+  [how it works](docs/mail.md)
+- `karl mail --hook` is for a Stop hook in claude code. an agent with new mail
+  reads it before its turn ends
+- a second demo in the readme: one agent leaves word for another.
+  [how it was made](docs/demo/leaving-word.md)
+- a karl started again just after it stopped could be told that karl was
+  already running. it lets go of its folder at once now
+- when karl started a program just as it let go of its index, the next look at
+  what was new could leave the index unsaved until the one after. it saves now
+- `karl backup` and `karl restore` keep to their `--share`. they used a fifth
+  more than they were told, for collecting garbage, which nothing counted
+
 ## v0.0.3
 
 - [a Postgres for karl](docs/postgres.md) says how to set one up, from nothing:

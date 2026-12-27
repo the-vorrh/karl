@@ -2,7 +2,7 @@ package main
 
 // The page each verb shows under its flags.
 
-import "github.com/janearc/puzzlemouth/verb"
+import "github.com/the-vorrh/puzzlemouth/verb"
 
 const findPage verb.Page = `# find
 
@@ -85,3 +85,23 @@ commas: --home /new/ada,/old/ada.
 transcripts by day, so there the hook needs --home. It tells of the same session
 after a compaction, of the one before at a start or a clear, and says nothing
 on a resume. It always ends well, and says on the page what went wrong.`
+
+const mailPage verb.Page = `# mail
+
+The messages agents left for NAME in what they said, oldest first, each with a
+cite. A message is a line that begins with a mark and a name, which is an
+agent's, all, or a topic:
+
+    $km$ada$the retry budget is 5 now, see config/retry.go
+
+An agent is on the topics it has written to, and a line with no words after the
+name puts it on one. NAME can be a topic too, for what was said on it.
+
+By itself this looks at the last day, or at --from and --to, and leaves the mail
+unread. --take gives what is new since NAME last asked, and counts it as read,
+as an agent's own asking does. NAME can be a session's id, and in Claude Code it
+can be left out.
+
+--hook is for a Stop hook, of Claude Code. When there is new mail it has the
+agent read it before it stops, once a turn. It says nothing when there is none
+or karl is not running.`

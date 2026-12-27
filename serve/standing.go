@@ -5,7 +5,7 @@ package serve
 import (
 	"context"
 
-	"github.com/janearc/karl/store"
+	"github.com/the-vorrh/karl/store"
 )
 
 // Standing is the store's.

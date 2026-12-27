@@ -7,9 +7,9 @@ import (
 	"path/filepath"
 	"syscall"
 
-	"github.com/janearc/karl/collect"
-	"github.com/janearc/karl/recall"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/collect"
+	"github.com/the-vorrh/karl/recall"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // both is a store and the index of it, which is all a question needs.

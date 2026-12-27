@@ -14,13 +14,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/collect"
-	"github.com/janearc/karl/generate"
-	"github.com/janearc/karl/internal/pgtest"
-	"github.com/janearc/karl/measure"
-	"github.com/janearc/karl/stream"
-	"github.com/janearc/karl/tool"
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
+	"github.com/the-vorrh/karl/collect"
+	"github.com/the-vorrh/karl/generate"
+	"github.com/the-vorrh/karl/internal/pgtest"
+	"github.com/the-vorrh/karl/measure"
+	"github.com/the-vorrh/karl/stream"
+	"github.com/the-vorrh/karl/tool"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 )
 
 // growth are the sizes of BenchmarkGrowth, in events, smallest first.

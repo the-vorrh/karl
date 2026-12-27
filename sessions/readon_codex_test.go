@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/janearc/vulture/generate"
+	"github.com/the-vorrh/vulture/generate"
 )
 
 // rollouts are the two forms codex writes.

@@ -7,8 +7,8 @@ import (
 	"math"
 	"slices"
 
-	"github.com/janearc/karl/search"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/search"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // A question is answered by walking its matches, which keeps none of them.

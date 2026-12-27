@@ -6,9 +6,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/janearc/karl/store"
-	"github.com/janearc/karl/stream"
-	"github.com/janearc/vulture/cite"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/karl/stream"
+	"github.com/the-vorrh/vulture/cite"
 )
 
 // database is a store opened when first wanted, so that karl can start
@@ -114,6 +114,15 @@ func (d *database) SetMark(ctx context.Context, source, mark string) error {
 		return err
 	}
 	return s.SetMark(ctx, source, mark)
+}
+
+// MoveMark is the store's.
+func (d *database) MoveMark(
+	ctx context.Context, source, from, to string,
+) (bool, error) {
+	return with(ctx, d, func(s *store.Store) (bool, error) {
+		return s.MoveMark(ctx, source, from, to)
+	})
 }
 
 // Generation is the store's.

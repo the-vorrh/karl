@@ -10,7 +10,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // errStale says a transcript is not what was read before, so that nothing

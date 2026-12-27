@@ -10,7 +10,7 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/janearc/karl/journal"
+	"github.com/the-vorrh/karl/journal"
 )
 
 // sessionShown is how much of a session's id is written.

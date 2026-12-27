@@ -14,13 +14,13 @@ import (
 	"testing/fstest"
 	"time"
 
-	"github.com/janearc/karl/export"
-	"github.com/janearc/karl/export/exportmock"
-	"github.com/janearc/karl/store"
-	"github.com/janearc/karl/stream"
-	"github.com/janearc/puzzlemouth/pzm"
-	"github.com/janearc/puzzlemouth/pzmtest"
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
+	"github.com/the-vorrh/karl/export"
+	"github.com/the-vorrh/karl/export/exportmock"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/karl/stream"
+	"github.com/the-vorrh/puzzlemouth/pzm"
+	"github.com/the-vorrh/puzzlemouth/pzmtest"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 	"go.uber.org/mock/gomock"
 )
 

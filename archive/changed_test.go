@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // failed ranges over a source and gives how many items came first and the

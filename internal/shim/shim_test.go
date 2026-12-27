@@ -8,11 +8,11 @@ import (
 	"io"
 	"testing"
 
-	"github.com/janearc/karl/internal/shim"
-	"github.com/janearc/karl/internal/shim/shimmock"
-	"github.com/janearc/karl/serve"
-	"github.com/janearc/karl/tool"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
+	"github.com/the-vorrh/karl/internal/shim"
+	"github.com/the-vorrh/karl/internal/shim/shimmock"
+	"github.com/the-vorrh/karl/serve"
+	"github.com/the-vorrh/karl/tool"
 	"go.uber.org/mock/gomock"
 )
 
@@ -126,4 +126,34 @@ func TestWhatIsNotAnswerIsAnError(t *testing.T) {
 			t.Errorf("got %q, %v; want %q", got, failed, want)
 		}
 	}
+}
+
+// TestReceipt gives karl the receipt of what the harness was handed.
+//
+//	tests: Run, Dial.call
+//	behaviour: a receipt goes back once the harness has the answer
+//	ft:id=karl.internal.shim.receipt
+//	ft:role=correctness
+//	ft:inputs=inline
+//	ft:constraints=race-safe
+//	ft:objective=none
+//	ft:no-antitest=TestAntiHanding
+//	added: 2026-12-26
+func TestReceipt(t *testing.T) {
+	t.Parallel()
+	asker := shimmock.NewMockAsker(gomock.NewController(t))
+	back := make(chan string, 1)
+	asker.EXPECT().Ask(gomock.Any(), gomock.Any()).Return(serve.Reply{
+		Answer: "1 message for ada\n#1 bo «a <b> & c»", Receipt: "slip"},
+		nil)
+	asker.EXPECT().Received(gomock.Any(), "slip").DoAndReturn(
+		func(_ context.Context, receipt string) error {
+			back <- receipt
+			return nil
+		})
+	s := joined(t, asker)
+	if got, failed := call(t, s, map[string]any{"mail": "ada"}); failed {
+		t.Errorf("got %q", got)
+	}
+	<-back
 }

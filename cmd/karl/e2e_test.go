@@ -15,11 +15,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/internal/pgtest"
-	"github.com/janearc/karl/measure"
-	"github.com/janearc/puzzlemouth/pzmtest"
-	"github.com/janearc/vulture/generate"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
+	"github.com/the-vorrh/karl/internal/pgtest"
+	"github.com/the-vorrh/karl/measure"
+	"github.com/the-vorrh/puzzlemouth/pzmtest"
+	"github.com/the-vorrh/vulture/generate"
 )
 
 // runner runs the built binary.

@@ -4,9 +4,9 @@ import (
 	"slices"
 	"time"
 
-	"github.com/janearc/karl/stream"
-	"github.com/janearc/vulture"
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
+	"github.com/the-vorrh/karl/stream"
+	"github.com/the-vorrh/vulture"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
 

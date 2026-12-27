@@ -3,9 +3,9 @@ package recall
 import (
 	"context"
 
-	"github.com/janearc/karl/search/segment"
-	"github.com/janearc/karl/store"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/search/segment"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // The newest of a span come from the store, which cannot tell a lookup, so

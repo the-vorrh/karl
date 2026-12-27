@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/janearc/karl/archive"
-	"github.com/janearc/karl/lines"
+	"github.com/the-vorrh/karl/archive"
+	"github.com/the-vorrh/karl/lines"
 )
 
 const (

@@ -8,7 +8,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/janearc/karl/store"
+	"github.com/the-vorrh/karl/store"
 )
 
 // item is one message on its way into the line. One with no message is an

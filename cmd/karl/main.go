@@ -15,9 +15,9 @@ import (
 	"os"
 	"time"
 
-	"github.com/janearc/karl/internal/client"
-	"github.com/janearc/karl/internal/meter"
-	"github.com/janearc/karl/serve"
+	"github.com/the-vorrh/karl/internal/client"
+	"github.com/the-vorrh/karl/internal/meter"
+	"github.com/the-vorrh/karl/serve"
 )
 
 // build, built, who and sids are stamped by game as it builds.
@@ -50,16 +50,20 @@ func run(args []string) int {
 
 // dial is a client of the karl whose folder is dir.
 func dial(dir, harness string) client.Karl {
-	// Claude Code tells what it starts which session it is. For others the
-	// directory says whose home it is.
+	// For a harness that does not say the session, the directory says whose
+	// home it is.
 	at, _ := os.Getwd()
 	return serve.NewClient(dir).As(harness).
-		From(os.Getenv("CLAUDE_CODE_SESSION_ID"), at)
+		From(running(), at)
 }
 
 // newWorld is what a tool is built from.
 func newWorld(set settings, d client.Dial) *world {
 	return &world{set: set, dial: d, open: openStore, errs: os.Stderr,
-		vault: openVault, wakes: openWaking,
+		vault: openVault, wakes: openWaking, session: running(),
 		meter: meter.New(set.Database, time.Now)}
 }
+
+// running is the session karl is run in, or empty. Claude Code tells what
+// it starts which that is.
+func running() string { return os.Getenv("CLAUDE_CODE_SESSION_ID") }

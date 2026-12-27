@@ -3,7 +3,7 @@ package stream
 import (
 	"time"
 
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 )
 
 // Who is one party to a span: a session by its key, or everyone called by

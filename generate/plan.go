@@ -11,7 +11,7 @@ package generate
 import (
 	"time"
 
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/stream"
 )
 
 const (

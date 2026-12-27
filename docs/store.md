@@ -32,6 +32,8 @@ nothing, so a field vulture adds later is kept without a change here.
     (*Store) Holdings(ctx, sessions []int64) (map[int64][]int64, error)
     (*Store) Mark(ctx, source string) (string, error)
     (*Store) SetMark(ctx, source, mark string) error
+    (*Store) MoveMark(ctx, source, from, to string) (bool, error)
+        // only from where it was read: false when it has moved since
     (*Store) Dump(ctx, func(Row) error) error    // everything, one snapshot
     (*Store) Load(ctx, iter.Seq2[Row, error])
         (Loaded, error)          // into an empty database only

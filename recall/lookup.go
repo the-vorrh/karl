@@ -6,8 +6,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/janearc/karl/internal/shell"
-	"github.com/janearc/karl/store"
+	"github.com/the-vorrh/karl/internal/shell"
+	"github.com/the-vorrh/karl/store"
 )
 
 // A lookup is a call that only looks into history: karl's tool and verbs,

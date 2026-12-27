@@ -6,7 +6,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // TestHelpersCounted counts the matches that only subagents hold, which a

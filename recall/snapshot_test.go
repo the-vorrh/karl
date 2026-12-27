@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/janearc/karl/store"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/karl/stream"
 	"pgregory.net/rapid"
 )
 

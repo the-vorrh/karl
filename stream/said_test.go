@@ -5,7 +5,7 @@ package stream
 import (
 	"testing"
 
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 )
 
 // turned is a turn of a role and kind with these words.

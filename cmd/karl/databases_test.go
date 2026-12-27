@@ -15,15 +15,15 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/serve"
-	reading "github.com/janearc/karl/sessions"
-	"github.com/janearc/karl/store"
-	"github.com/janearc/karl/stream"
-	"github.com/janearc/vulture"
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
-	"github.com/janearc/vulture/crush"
-	"github.com/janearc/vulture/generate/database"
-	"github.com/janearc/vulture/opencode"
+	"github.com/the-vorrh/karl/serve"
+	reading "github.com/the-vorrh/karl/sessions"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/karl/stream"
+	"github.com/the-vorrh/vulture"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
+	"github.com/the-vorrh/vulture/crush"
+	"github.com/the-vorrh/vulture/generate/database"
+	"github.com/the-vorrh/vulture/opencode"
 )
 
 // unreadable is the database left with a log and no shared memory. Vulture

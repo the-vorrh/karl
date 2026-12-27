@@ -6,9 +6,9 @@ import (
 	"context"
 	"testing"
 
-	"github.com/janearc/karl/recall"
-	"github.com/janearc/karl/store"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/recall"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/karl/stream"
 	"go.uber.org/mock/gomock"
 )
 

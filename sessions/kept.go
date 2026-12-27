@@ -3,13 +3,13 @@ package sessions
 import (
 	"time"
 
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 	"google.golang.org/protobuf/proto"
 )
 
 // vultureRead is the vulture whose readers claudeMarks and codexMarks
 // follow. A new release may carry something new from line to line.
-const vultureRead = "v0.2.1"
+const vultureRead = "v0.2.2"
 
 // readOnRevision numbers what a saved state means. A state of another is
 // not read on from, so raising any part drops every state and index.

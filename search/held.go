@@ -7,7 +7,7 @@ package search
 // Little is copied. A list is only ever appended to or replaced, and so are
 // the documents, but for the marks of those that die, which are copied out.
 
-import "github.com/janearc/karl/search/segment"
+import "github.com/the-vorrh/karl/search/segment"
 
 // Held is a query and the index in memory as it stood when it was asked. It
 // does not change, whatever is done with the index after.

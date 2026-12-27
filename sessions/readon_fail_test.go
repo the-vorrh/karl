@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/janearc/karl/stream"
-	"github.com/janearc/karl/stream/streammock"
+	"github.com/the-vorrh/karl/stream"
+	"github.com/the-vorrh/karl/stream/streammock"
 	"go.uber.org/mock/gomock"
 )
 

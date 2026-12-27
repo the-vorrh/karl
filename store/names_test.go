@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/internal/pgtest"
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
+	"github.com/the-vorrh/karl/internal/pgtest"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 )
 
 // listed checks what Names gives.

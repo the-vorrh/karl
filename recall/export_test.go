@@ -2,7 +2,7 @@
 
 package recall
 
-import vulturev1 "github.com/janearc/vulture/api/vulture/v1"
+import vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 
 // Dressing gives made events text of real size, for tests outside the
 // package that measure memory.

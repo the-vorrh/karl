@@ -7,9 +7,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/janearc/karl/recall"
-	"github.com/janearc/karl/store"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/recall"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // nothing says that there is none, and, when a time was asked for, where

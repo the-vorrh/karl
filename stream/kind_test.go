@@ -5,8 +5,8 @@ package stream_test
 import (
 	"testing"
 
-	"github.com/janearc/karl/stream"
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
+	"github.com/the-vorrh/karl/stream"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 )
 
 // TestKindNumbers pins the numbers, which are stored. One that moved would

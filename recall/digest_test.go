@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 )
 
 // TestADigestIsOfTheToolAndTheWords holds digests, which segments keep, to

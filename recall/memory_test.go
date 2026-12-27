@@ -14,10 +14,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/generate"
-	"github.com/janearc/karl/measure"
-	"github.com/janearc/karl/store"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/generate"
+	"github.com/the-vorrh/karl/measure"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // memory are the sizes of BenchmarkMemory, in events.

@@ -19,8 +19,8 @@ import (
 	"time"
 
 	"filippo.io/age"
-	"github.com/janearc/karl/store"
-	"github.com/janearc/puzzlemouth/pzm"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/puzzlemouth/pzm"
 )
 
 // fake is a vault of made events, which keeps what is restored into it.

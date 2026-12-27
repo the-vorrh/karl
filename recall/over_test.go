@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/stream"
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
+	"github.com/the-vorrh/karl/stream"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 )
 
 // morning is a session with a person's turn every other minute for so many,

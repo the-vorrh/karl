@@ -6,6 +6,7 @@ each package has one job, and says so in its package comment.
 | --- | --- | --- |
 | `stream` | what karl adds around vulture's events | nothing of karl's |
 | `measure` | what everything took, and how much there was | nothing of karl's |
+| `mail` | the messages in what someone said, as in [mail.md](mail.md) | nothing of karl's |
 | `journal` | what karl was asked and answered, in a file for each day | nothing of karl's |
 | `store` | vulture's events in Postgres, as in [store.md](store.md) | `stream`, `measure` |
 | `search` | text search over numbered documents | `search/segment` |
@@ -20,7 +21,7 @@ each package has one job, and says so in its package comment.
 | `export` | the store written as a ChatGPT export, as in [export.md](export.md) | `stream`, `store` |
 | `wake` | the page an agent reads as it comes back | `stream`, `store` |
 | `backup` | all the store holds in one file, as in [backup.md](backup.md) | `store` |
-| `tool` | what an agent calls: a request in, thin text out | `stream`, `store`, `recall`, `topic` |
+| `tool` | what an agent calls: a request in, thin text out | `stream`, `store`, `recall`, `topic`, `mail` |
 | `serve` | the one karl process: keeps it current and answers | `stream`, `store`, `archive`, `lines`, `sessions`, `collect`, `recall`, `measure`, `journal` |
 | `internal/client` | what the verbs ask of a running karl | `serve` |
 | `internal/answer` | joins `tool` to `serve`, and says when karl is behind | `tool`, `serve`, `measure` |
@@ -171,6 +172,8 @@ the store's contract is in [store.md](store.md).
     // Span.Said gives only some speakers' words, as stream.Said and Sent
     // read them; the latest of them then comes from the index. asked for a
     // person's, Answer.Unsigned counts matches from no known sender.
+    (*Recall) Since(ctx, query string, after int64, stream.Span, most int)
+        (News, error)                    // what matches past an id
     (*Recall) Sessions(id string) []string           // keys of an id
     (*Recall) Naming(ctx, Asked{Path, Tool, Mentions}, stream.Span,
         limit int) (Naming, error)                  // who named a file
@@ -203,10 +206,14 @@ the store's contract is in [store.md](store.md).
     (*Server) Status() Status
     NewClient(dir) *Client
     (*Client) Ask(ctx, request []byte) (Reply, error)
+    (*Client) Received(ctx, receipt string) error
     (*Client) Status(ctx) (Status, error)
     // one unix socket in karl's folder, one JSON request, one JSON reply.
     // the request goes as it came to an Answerer, which tool satisfies:
-    Answer(ctx, Karl, request []byte, as Currency) (string, error)
+    Answer(ctx, Karl, request []byte, as Currency) (Given, error)
+    Received(ctx, Karl, receipt string) error
+    // an answer with a receipt is counted as given only when whoever asked
+    // gives the receipt back, once it has handed the answer on.
     // Currency says how far behind karl is, and why, with its Cause.
     // measuring: a gatherer in the context given to Start times each pass
     // and each answer, with its wait, work and writing, the bytes, and the
@@ -270,6 +277,8 @@ answers rightly, and leaves it alone the rest of the time.
     // tool: requests in, thin text out. no model, no storage of its own.
     // it knows nothing of MCP or a command line.
     Answer(ctx, Karl, Request) string
+    Give(ctx, Karl, Request) (text, receipt string)   // as mail needs
+    Received(ctx, Karl, receipt string) error
     Description, Schema       // how an agent is told of it, under 800 B
     // Karl is a Recall (Find, Naming, Unreadable), a Store (its reads) and
     // a zone.
@@ -293,7 +302,10 @@ answers rightly, and leaves it alone the rest of the time.
     //          and why any may be missing. all lists the mentions too
     //   tool   with file, only that tool's calls
     //   lookups  also the calls that only looked into history
-    // a find says how many matches subagents hold when it leaves them out,
+    //   mail   a name or a session id: the messages left for it since it
+    //          last asked, as mail.md says. with from or to, those of
+    //          then, and nothing is counted as read. any other name is a
+    //          topic, and what was said on it is given
     // and offers who when a name is among its words. what could not be
     // read is said only of an answer of nothing asked narrowly, and with all
     // beside a file list; never beside found lines.
@@ -318,6 +330,7 @@ every verb, flag and setting is puzzlemouth's.
     karl state | slow | stats                             about karl
     karl update                                           look now
     karl wake [--home DIR,WAS…] [--hook]                 where you left off
+    karl mail [NAME] [--take] [--hook]                   messages left for you
     karl export                                           a copy out
     karl mcp                                              for a harness
 

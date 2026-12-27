@@ -5,7 +5,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/janearc/karl/search"
+	"github.com/the-vorrh/karl/search"
 )
 
 // Moments whose best matches say the same are given once, as one group.

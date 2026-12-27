@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/janearc/karl/lines"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/lines"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // TestAFolderOfEventsIsAccountedFor counts every line of a conversation's

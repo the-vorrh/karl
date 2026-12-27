@@ -5,7 +5,7 @@ package stream_test
 import (
 	"testing"
 
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // TestShape checks the word for each number of parties, and that a party

@@ -7,7 +7,7 @@ import (
 	"io"
 	"testing/fstest"
 
-	"github.com/janearc/puzzlemouth/pzm"
+	"github.com/the-vorrh/puzzlemouth/pzm"
 )
 
 // asked runs a command line with no config and no karl, and gives the exit
@@ -233,4 +233,26 @@ func Example_wake() {
 func Example_journal() {
 	fmt.Println(asked("journal", "--dir", "/nowhere"))
 	// Output: 0
+}
+
+// Example_mail asks for mail of a karl that is not running, by hand and then
+// as a hook, which lets the agent stop.
+//
+//	tests: verbs.mail
+//	behaviour: exits 1 when no karl answers, and 0 as a hook or dry run
+//	ft:id=karl.cmd.example.mail
+//	ft:role=correctness
+//	ft:inputs=inline
+//	ft:constraints=deterministic
+//	ft:objective=none
+//	ft:no-antitest=already-negative-case
+//	added: 2026-12-26
+func Example_mail() {
+	fmt.Println(asked("mail", "ada", "--dir", "/nowhere"))
+	fmt.Println(asked("mail", "--hook", "--dir", "/nowhere"))
+	fmt.Println(asked("mail", "ada", "--take", "--dry-run"))
+	// Output:
+	// 1
+	// 0
+	// 0
 }

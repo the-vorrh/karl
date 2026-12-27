@@ -5,11 +5,11 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/janearc/karl/internal/client"
-	"github.com/janearc/karl/internal/meter"
-	"github.com/janearc/puzzlemouth/daemon"
-	"github.com/janearc/puzzlemouth/pzm"
-	"github.com/janearc/puzzlemouth/verb"
+	"github.com/the-vorrh/karl/internal/client"
+	"github.com/the-vorrh/karl/internal/meter"
+	"github.com/the-vorrh/puzzlemouth/daemon"
+	"github.com/the-vorrh/puzzlemouth/pzm"
+	"github.com/the-vorrh/puzzlemouth/verb"
 )
 
 // world is what the tool is built from, which tests replace.
@@ -27,6 +27,8 @@ type world struct {
 	vault vaults
 	// wakes opens it for wake.
 	wakes waker
+	// session is the one karl was started in, when the harness says.
+	session string
 }
 
 // quiet is what a verb that only reads does to the machine.
@@ -43,7 +45,7 @@ func (w *world) tool() *pzm.Tool {
 	daemon.New(w.set.port()).WithReporter(w.meter).
 		WithHook(s.start, s.stop).Declare(t)
 	v := verbs{dial: w.dial, get: get, open: w.open, errs: w.errs,
-		wakes: w.wakes}
+		wakes: w.wakes, session: w.session}
 	v.declare(t)
 	keeping{get: get, open: w.vault}.declare(t)
 	return t

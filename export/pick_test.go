@@ -10,10 +10,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/janearc/karl/export"
-	"github.com/janearc/karl/export/exportmock"
-	"github.com/janearc/karl/store"
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/export"
+	"github.com/the-vorrh/karl/export/exportmock"
+	"github.com/the-vorrh/karl/store"
+	"github.com/the-vorrh/karl/stream"
 	"go.uber.org/mock/gomock"
 )
 

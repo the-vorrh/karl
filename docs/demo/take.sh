@@ -8,13 +8,7 @@ take=$DEMO/takes/${1:?a name for the take}
 mkdir -p "$take" && cp "$HERE"/*.tape "$take" && cd "$take" || exit 1
 sleep 7
 
-# the first time, claude asks whether to trust the demo's folder.
-if see claude | grep -q 'Trust this folder'; then
-	t send-keys -t claude Down
-	sleep 0.4
-	t send-keys -t claude Enter
-	sleep 4
-fi
+trust claude
 
 # not recorded: robin says hello, which scrolls claude's banner away.
 for hello in "hi, i'm robin. we're making a picture book about an orca." \

@@ -5,14 +5,14 @@ package sessions
 import (
 	"testing"
 
-	"github.com/janearc/vulture"
-	"github.com/janearc/vulture/agy"
-	"github.com/janearc/vulture/crush"
-	google "github.com/janearc/vulture/gemini"
-	"github.com/janearc/vulture/generate"
-	"github.com/janearc/vulture/generate/database"
-	wrote "github.com/janearc/vulture/generate/gemini"
-	"github.com/janearc/vulture/opencode"
+	"github.com/the-vorrh/vulture"
+	"github.com/the-vorrh/vulture/agy"
+	"github.com/the-vorrh/vulture/crush"
+	google "github.com/the-vorrh/vulture/gemini"
+	"github.com/the-vorrh/vulture/generate"
+	"github.com/the-vorrh/vulture/generate/database"
+	wrote "github.com/the-vorrh/vulture/generate/gemini"
+	"github.com/the-vorrh/vulture/opencode"
 )
 
 // The calls the database sessions make.

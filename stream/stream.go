@@ -8,7 +8,7 @@ import (
 	"iter"
 	"time"
 
-	vulturev1 "github.com/janearc/vulture/api/vulture/v1"
+	vulturev1 "github.com/the-vorrh/vulture/api/vulture/v1"
 )
 
 // Session is where events happen: one conversation, on one platform.

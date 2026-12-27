@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/janearc/karl/stream"
+	"github.com/the-vorrh/karl/stream"
 )
 
 // lines are what was found, in the order found.
