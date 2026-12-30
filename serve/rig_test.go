@@ -54,6 +54,7 @@ type rig struct {
 	followed  chan struct{}
 	now       time.Time
 	answerer  *servemock.MockAnswerer
+	karl      *servemock.MockKarl
 	// lapsed are the times before which state was asked to be dropped,
 	// and lapsing is what that says.
 	lapsed  []time.Time
@@ -91,6 +92,7 @@ func newRig(t *testing.T, with ...func(*serve.Config)) *rig {
 		change(&config)
 	}
 	r := &rig{t: t, dir: dir, answerer: answerer,
+		karl:   servemock.NewMockKarl(gomock.NewController(t)),
 		client: serve.NewClient(dir), marks: map[string]string{},
 		slept: make(chan time.Duration), wake: make(chan struct{}),
 		free: limit, now: time.Date(2001, 1, 1, 0, 0, 0, 0, time.UTC),
@@ -122,7 +124,7 @@ func (r *rig) parts() serve.Parts {
 	store := r.store(ctl)
 	return serve.Parts{
 		Listers: []serve.Lister{lister}, Follower: follower,
-		Karl: servemock.NewMockKarl(ctl),
+		Karl: r.karl,
 		Collect: func(ctx context.Context,
 			s iter.Seq2[stream.Source, error]) (collect.Report, error) {
 			return collect.Run(ctx, store, s)

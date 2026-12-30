@@ -96,6 +96,7 @@ func (s *Server) handler() http.Handler {
 		r *http.Request) {
 		s.ask(w, r, busy)
 	})
+	mux.HandleFunc("POST /identify", s.identify)
 	mux.HandleFunc("POST /received", s.received)
 	mux.HandleFunc("GET /slow", s.slow)
 	mux.HandleFunc("GET /stats", s.stats)

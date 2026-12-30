@@ -24,9 +24,10 @@ const (
 // Identity is a session an id can mean.
 type Identity struct {
 	// Key is the session's, which no other has.
-	Key string
+	Key string `json:"key"`
 	// Platform and Native are its harness and the id that gave it.
-	Platform, Native string
+	Platform string `json:"platform"`
+	Native   string `json:"native"`
 }
 
 // byKey finds the session with a key. A test plans it, and byTheirID.

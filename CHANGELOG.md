@@ -1,5 +1,14 @@
 # changelog
 
+## v0.0.5
+
+- a typed read-only identify operation over the socket: `POST /identify`
+  and `Client.Identify(ctx, asked)` return the sessions a session key or
+  id can mean by calling karl's existing `Store.Identify`.
+- it reads no events, opens no database and writes no history.
+  `store.Identity` now carries json tags; whomst and narrow readers use it
+- updated runbook
+
 ## v0.0.4
 
 - karl lives at `github.com/the-vorrh/karl` now, and that is its module path.

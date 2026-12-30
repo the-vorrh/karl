@@ -1,6 +1,6 @@
 fingerprint 2
-commit 95265a440ea90c6dd04f2b78da599365a2f6e8f5
-tree da5fadd8f4245f1f085d4cd7371a0d67a87270d7
+commit cb8264a97e47c96a5b40917ef420fbc9a94daf10
+tree 5d6ea1fe51bf71a3aea955a91a16ad523af843c3
 dirty false
 package archive code 855 tests 1295 statements 313 covered 313 coverage 100.0 declared 33 packages-passed 1
 package backup code 683 tests 1091 statements 218 covered 212 coverage 97.2 declared 12 packages-passed 1
@@ -30,10 +30,10 @@ package search code 3286 tests 3799 statements 1206 covered 1202 coverage 99.7 d
 package search/segment code 1452 tests 1526 statements 560 covered 554 coverage 98.9 declared 26 packages-passed 1
 package sentinel code 300 tests 249 statements 109 covered 107 coverage 98.2 declared 5 packages-passed 1
 package sentinel/sentinelmock code 70 tests 0 statements 0 covered 0 coverage 100.0 declared 0 packages-passed 0
-package serve code 2633 tests 3420 statements 863 covered 847 coverage 98.1 declared 72 packages-passed 1
+package serve code 2723 tests 3565 statements 904 covered 888 coverage 98.2 declared 74 packages-passed 1
 package serve/servemock code 502 tests 0 statements 0 covered 0 coverage 100.0 declared 0 packages-passed 0
 package sessions code 2992 tests 4778 statements 994 covered 975 coverage 98.1 declared 81 packages-passed 1
-package store code 4699 tests 6561 statements 1617 covered 1586 coverage 98.1 declared 126 packages-passed 1
+package store code 4700 tests 6561 statements 1617 covered 1586 coverage 98.1 declared 126 packages-passed 1
 package store/internal/block code 97 tests 254 statements 25 covered 25 coverage 100.0 declared 6 packages-passed 1
 package stream code 496 tests 279 statements 73 covered 38 coverage 52.1 declared 6 packages-passed 1
 package stream/streammock code 71 tests 0 statements 0 covered 0 coverage 100.0 declared 0 packages-passed 0
@@ -46,38 +46,38 @@ package trial/harness code 1051 tests 965 statements 342 covered 328 coverage 95
 package trial/harness/harnessmock code 70 tests 0 statements 0 covered 0 coverage 100.0 declared 0 packages-passed 0
 package wake code 334 tests 227 statements 113 covered 112 coverage 99.1 declared 4 packages-passed 1
 package wake/wakemock code 79 tests 0 statements 0 covered 0 coverage 100.0 declared 0 packages-passed 0
-total code 40616 tests 52619 statements 13665 covered 13343 coverage 97.6 declared 911 packages-passed 31 packages 44
-sha256 58ab0c884fb948b852dac6d5cee3fe5611bb8eb235de41570d533ede9023ad59
+total code 40707 tests 52764 statements 13706 covered 13384 coverage 97.7 declared 913 packages-passed 31 packages 44
+sha256 75b8afd84610079f7ba1aad61d32f2c8859e99f7b7be08c93f5b426346b796f4
 
 unhashed
-timing archive (cached)
-timing backup (cached)
-timing cmd/karl (cached)
-timing collect (cached)
-timing export (cached)
-timing generate (cached)
-timing internal/answer (cached)
-timing internal/meter (cached)
-timing internal/pgtest (cached)
-timing internal/shell (cached)
-timing internal/shim (cached)
-timing internal/show (cached)
-timing journal (cached)
-timing lines (cached)
-timing mail (cached)
-timing measure (cached)
-timing recall (cached)
-timing search (cached)
-timing search/segment (cached)
-timing sentinel (cached)
-timing serve 2.220s
-timing sessions (cached)
-timing store (cached)
-timing store/internal/block (cached)
-timing stream (cached)
-timing tool (cached)
-timing tool/e2e (cached)
-timing topic (cached)
-timing trial (cached)
-timing trial/harness (cached)
-timing wake (cached)
+timing archive (sealed)
+timing backup 7.141s
+timing cmd/karl 16.529s
+timing collect 3.758s
+timing export 2.305s
+timing generate (sealed)
+timing internal/answer 0.318s
+timing internal/meter 2.520s
+timing internal/pgtest (sealed)
+timing internal/shell (sealed)
+timing internal/shim 0.582s
+timing internal/show 0.431s
+timing journal (sealed)
+timing lines (sealed)
+timing mail (sealed)
+timing measure (sealed)
+timing recall 7.217s
+timing search (sealed)
+timing search/segment (sealed)
+timing sentinel (sealed)
+timing serve 5.133s
+timing sessions 4.606s
+timing store 7.964s
+timing store/internal/block (sealed)
+timing stream (sealed)
+timing tool 0.429s
+timing tool/e2e 4.647s
+timing topic (sealed)
+timing trial 4.082s
+timing trial/harness 0.844s
+timing wake 0.183s
